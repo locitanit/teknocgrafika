@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teknőcös számítások</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --papir:#f3f6f4; --racs:#dbe5df; --lap:#ffffff; --tinta:#1c2a33; --halvany:#5b6b73;
+  --kek:#1f5fa8; --zold:#2f8a4e; --narancs:#c9701a; --piros:#b83a3a; --vonal:#d4ddd8; --kodhatter:#eef3f0;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --papir:#141b1f; --racs:#1e282d; --lap:#1b2429; --tinta:#e6ecef; --halvany:#9aabb3;
+  --kek:#7fb0ea; --zold:#6cc68d; --narancs:#eaa25a; --piros:#ec8a8a; --vonal:#2c393f; --kodhatter:#111719; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --papir:#141b1f; --racs:#1e282d; --lap:#1b2429; --tinta:#e6ecef; --halvany:#9aabb3;
+  --kek:#7fb0ea; --zold:#6cc68d; --narancs:#eaa25a; --piros:#ec8a8a; --vonal:#2c393f; --kodhatter:#111719; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papir);color:var(--tinta);font:17px/1.5 var(--body);
+  background-image:linear-gradient(var(--racs) 1px,transparent 1px),linear-gradient(90deg,var(--racs) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:20px;padding-block:20px 56px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-bottom:22px;font-weight:600}
+nav a{color:var(--kek);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:var(--kek)}
+nav a[aria-current]{color:var(--tinta);border-bottom-color:var(--tinta)}
+nav .haz{font:800 1.05rem var(--display);color:var(--tinta);margin-right:8px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--kek);outline-offset:2px}
+header{display:grid;gap:10px;margin-bottom:24px}
+h1{font:800 clamp(2rem,5vw,3.2rem)/1.05 var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+.lead{margin:0;max-width:62ch;color:var(--halvany);font-size:1.1rem}
+.lead b{color:var(--tinta)}
+code{font:500 .9em var(--mono)}
+.puska{background:var(--lap);border:1px solid var(--vonal);border-radius:10px;padding:14px 18px;margin-bottom:28px;overflow-x:auto}
+.puska h3{margin:0 0 8px;font:600 .8rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--halvany)}
+.puska ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font:500 .88rem var(--mono)}
+.puska li span{color:var(--halvany);font-family:var(--body);font-size:.85rem}
+.racs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.kartya{background:var(--lap);border:1px solid var(--vonal);border-radius:10px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.fej{display:flex;align-items:baseline;gap:8px}
+.szam{font:800 1.5rem var(--display);color:var(--kek);font-variant-numeric:tabular-nums}
+h2{font:600 1.2rem/1.2 var(--display);margin:0;flex:1}
+.szint{font-size:.95rem;letter-spacing:1px;white-space:nowrap}
+.sz1{color:var(--zold)} .sz2{color:var(--narancs)} .sz3{color:var(--piros)}
+.vaszon{background:#fff;border:1px solid var(--vonal);border-radius:6px;aspect-ratio:4/3;display:grid;place-items:center;padding:10px;max-width:100%}
+.kep{width:100%;height:100%;display:block}
+.kartya p{margin:0}
+details{border-top:1px dashed var(--vonal);padding-top:8px;margin-top:auto}
+summary{cursor:pointer;font-weight:600;color:var(--kek)}
+details p{margin-top:6px;color:var(--halvany)}
+footer{margin-top:28px;color:var(--halvany);font-size:.95rem}
+/* főoldal */
+.ket{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-bottom:18px}
+.doboz{background:var(--lap);border:1px solid var(--vonal);border-radius:10px;padding:16px 18px;min-width:0}
+.doboz h2{margin-bottom:10px}
+.doboz p{margin:0 0 10px}
+.doboz p:last-child{margin-bottom:0}
+pre{margin:0;background:var(--kodhatter);border-radius:8px;padding:12px 14px;overflow-x:auto;font:500 .88rem/1.55 var(--mono)}
+pre .m{color:var(--halvany)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td{padding:5px 8px;border-top:1px solid var(--vonal);vertical-align:top}
+td:first-child{font:500 .86rem var(--mono);white-space:nowrap;width:1%;padding-right:24px}
+tr:first-child td{border-top:0}
+.tabla{overflow-x:auto}
+.cso{font:600 .78rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--halvany);padding-top:12px}
+ul.lista{margin:0;padding-left:20px;display:grid;gap:6px}
+.oldalak{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:6px 0 26px}
+.oldal{background:var(--lap);border:1px solid var(--vonal);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none;min-width:0;transition:border-color .15s}
+.oldal:hover{border-color:var(--kek)}
+.oldal h2{color:var(--kek)}
+.oldal p{margin:0;color:var(--halvany)}
+.oldal .tovabb{font-weight:600;color:var(--kek);margin-top:auto}
+.koord{display:grid;place-items:center}
+.koord svg{width:100%;max-width:300px;height:auto}
+.koord text{fill:var(--tinta);font:13px var(--body)}
+.koord .t{stroke:var(--halvany)}
+.koord .r{stroke:var(--vonal)}
+.koord .h{fill:var(--zold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="haz" href="index.html">🐢 Teknőcgrafika</a><a href="alakzatok.html">Alakzatok</a><a href="sormintak.html">Sorminták</a><a href="rekurzio.html">Rekurzió</a><a href="szamitasok.html" aria-current="page">Számítások</a></nav>
+<header><h1>Teknőcös számítások</h1><p class="lead"><b>Most számolni is kell a rajzhoz!</b> Óra, hőmérő, pénz, kördiagram: mindegyiknél egy képlet mondja meg, milyen hosszú legyen a vonal, vagy mekkora a szög. Haladj sorban, nem baj, ha nem érsz a végére. A csillagok a nehézséget mutatják. Ha elakadsz, nyisd ki a tippet.</p></header>
+<section class="puska" aria-label="Parancsok"><h3>Emlékeztető</h3><ul><li>a // b <span>egész osztás</span></li><li>a % b <span>maradék</span></li><li>round(3.7) <span>kerekítés</span></li><li>str(25) <span>számból szöveg</span></li><li>write("szia", align="center") <span>felirat</span></li><li>font=("Arial", 14, "bold") <span>betű</span></li><li>setheading(90) <span>irány: fel</span></li><li>circle(r, 180) <span>félkör</span></li><li>xcor(), ycor() <span>hol vagyok</span></li><li>while viz &gt; 0: <span>amíg igaz</span></li></ul></section>
+<main class="racs">
+<article class="kartya" id="f1">
+  <div class="fej"><span class="szam">1.</span><h2>Akkumulátor</h2><span class="szint sz1" title="Bemelegítő">★☆☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-164.0 -154.0 305.4 268.0" role="img">
+<rect x="-164.0" y="-154.0" width="305.4" height="268.0" fill="white"/>
+<polygon points="0.0,-0.0 -145.0,-85.0 -116.5,-85.0 -116.5,-135.0 -145.0,-135.0 -145.0,-85.0" fill="red"/>
+<polyline points="-145.0,-85.0 -116.5,-85.0 -116.5,-135.0 -145.0,-135.0 -145.0,-85.0" fill="none" stroke="red" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,-80.0 50.0,-80.0 50.0,-140.0 -150.0,-140.0 -150.0,-80.0" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-150.0,-80.0 50.0,-98.0 62.0,-98.0 62.0,-122.0 50.0,-122.0 50.0,-98.0" fill="black"/>
+<polyline points="50.0,-98.0 62.0,-98.0 62.0,-122.0 50.0,-122.0 50.0,-98.0" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80.0" y="-102.7" font-family="Arial, sans-serif" font-size="21.3" font-weight="bold" text-anchor="start" fill="black">15 %</text>
+<polygon points="80.0,-98.0 -145.0,5.0 -59.5,5.0 -59.5,-45.0 -145.0,-45.0 -145.0,5.0" fill="gold"/>
+<polyline points="-145.0,5.0 -59.5,5.0 -59.5,-45.0 -145.0,-45.0 -145.0,5.0" fill="none" stroke="gold" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,10.0 50.0,10.0 50.0,-50.0 -150.0,-50.0 -150.0,10.0" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-150.0,10.0 50.0,-8.0 62.0,-8.0 62.0,-32.0 50.0,-32.0 50.0,-8.0" fill="black"/>
+<polyline points="50.0,-8.0 62.0,-8.0 62.0,-32.0 50.0,-32.0 50.0,-8.0" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80.0" y="-12.7" font-family="Arial, sans-serif" font-size="21.3" font-weight="bold" text-anchor="start" fill="black">45 %</text>
+<polygon points="80.0,-8.0 -145.0,95.0 26.0,95.0 26.0,45.0 -145.0,45.0 -145.0,95.0" fill="limegreen"/>
+<polyline points="-145.0,95.0 26.0,95.0 26.0,45.0 -145.0,45.0 -145.0,95.0" fill="none" stroke="limegreen" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,100.0 50.0,100.0 50.0,40.0 -150.0,40.0 -150.0,100.0" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-150.0,100.0 50.0,82.0 62.0,82.0 62.0,58.0 50.0,58.0 50.0,82.0" fill="black"/>
+<polyline points="50.0,82.0 62.0,82.0 62.0,58.0 50.0,58.0 50.0,82.0" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80.0" y="77.3" font-family="Arial, sans-serif" font-size="21.3" font-weight="bold" text-anchor="start" fill="black">90 %</text>
+</svg></div>
+  <p>Írj <code>akku(x, y, szazalek)</code> függvényt! A színes csík hossza a töltöttséggel arányos: 100 % = 190 lépés. 20 % alatt piros, 50 % alatt sárga, fölötte zöld. Rajzold meg 15, 45 és 90 %-ra.</p>
+  <details><summary>Tipp</summary><p>A csík szélessége 190 * szazalek / 100. A felirat: t.write(str(szazalek) + &quot; %&quot;).</p></details>
+</article>
+<article class="kartya" id="f2">
+  <div class="fej"><span class="szam">2.</span><h2>Vonalzó</h2><span class="szint sz1" title="Bemelegítő">★☆☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-227.5 -12.5 455.0 85.0" role="img">
+<rect x="-227.5" y="-12.5" width="455.0" height="85.0" fill="white"/>
+<polygon points="-215.0,60.0 215.0,60.0 215.0,-0.0 -215.0,-0.0 -215.0,60.0" fill="lightyellow"/>
+<polyline points="-215.0,60.0 215.0,60.0 215.0,-0.0 -215.0,-0.0 -215.0,60.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,-0.0 -200.0,25.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-200.0" y="44.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">0</text>
+<polyline points="-196.0,-0.0 -196.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-192.0,-0.0 -192.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-188.0,-0.0 -188.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-184.0,-0.0 -184.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-180.0,-0.0 -180.0,17.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-176.0,-0.0 -176.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-172.0,-0.0 -172.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-168.0,-0.0 -168.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-164.0,-0.0 -164.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-160.0,-0.0 -160.0,25.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-160.0" y="44.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">1</text>
+<polyline points="-156.0,-0.0 -156.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-152.0,-0.0 -152.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-148.0,-0.0 -148.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-144.0,-0.0 -144.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-140.0,-0.0 -140.0,17.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-136.0,-0.0 -136.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-132.0,-0.0 -132.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-128.0,-0.0 -128.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-124.0,-0.0 -124.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-120.0,-0.0 -120.0,25.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-120.0" y="44.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">2</text>
+<polyline points="-116.0,-0.0 -116.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-112.0,-0.0 -112.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-108.0,-0.0 -108.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-104.0,-0.0 -104.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,-0.0 -100.0,17.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-96.0,-0.0 -96.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-92.0,-0.0 -92.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-88.0,-0.0 -88.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-84.0,-0.0 -84.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-80.0,-0.0 -80.0,25.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-80.0" y="44.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">3</text>
+<polyline points="-76.0,-0.0 -76.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-72.0,-0.0 -72.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-68.0,-0.0 -68.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-64.0,-0.0 -64.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-60.0,-0.0 -60.0,17.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-56.0,-0.0 -56.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-52.0,-0.0 -52.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-48.0,-0.0 -48.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-44.0,-0.0 -44.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-40.0,-0.0 -40.0,25.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-40.0" y="44.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">4</text>
+<polyline points="-36.0,-0.0 -36.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-32.0,-0.0 -32.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-28.0,-0.0 -28.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-24.0,-0.0 -24.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-20.0,-0.0 -20.0,17.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-16.0,-0.0 -16.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-12.0,-0.0 -12.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-8.0,-0.0 -8.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-4.0,-0.0 -4.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,-0.0 0.0,25.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="0.0" y="44.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">5</text>
+<polyline points="4.0,-0.0 4.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="8.0,-0.0 8.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="12.0,-0.0 12.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="16.0,-0.0 16.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="20.0,-0.0 20.0,17.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="24.0,-0.0 24.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="28.0,-0.0 28.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="32.0,-0.0 32.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="36.0,-0.0 36.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="40.0,-0.0 40.0,25.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40.0" y="44.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">6</text>
+<polyline points="44.0,-0.0 44.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="48.0,-0.0 48.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="52.0,-0.0 52.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="56.0,-0.0 56.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="60.0,-0.0 60.0,17.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="64.0,-0.0 64.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="68.0,-0.0 68.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="72.0,-0.0 72.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="76.0,-0.0 76.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="80.0,-0.0 80.0,25.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80.0" y="44.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">7</text>
+<polyline points="84.0,-0.0 84.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="88.0,-0.0 88.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="92.0,-0.0 92.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="96.0,-0.0 96.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,-0.0 100.0,17.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="104.0,-0.0 104.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="108.0,-0.0 108.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="112.0,-0.0 112.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="116.0,-0.0 116.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="120.0,-0.0 120.0,25.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="120.0" y="44.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">8</text>
+<polyline points="124.0,-0.0 124.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="128.0,-0.0 128.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="132.0,-0.0 132.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="136.0,-0.0 136.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="140.0,-0.0 140.0,17.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="144.0,-0.0 144.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="148.0,-0.0 148.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="152.0,-0.0 152.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="156.0,-0.0 156.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="160.0,-0.0 160.0,25.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="160.0" y="44.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">9</text>
+<polyline points="164.0,-0.0 164.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="168.0,-0.0 168.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="172.0,-0.0 172.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="176.0,-0.0 176.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="180.0,-0.0 180.0,17.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="184.0,-0.0 184.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="188.0,-0.0 188.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="192.0,-0.0 192.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="196.0,-0.0 196.0,10.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,-0.0 200.0,25.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200.0" y="44.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">10</text>
+</svg></div>
+  <p>Írj <code>vonalzo(cm)</code> függvényt! 1 cm = 40 lépés. Milliméterenként rövid, fél centinként közepes, egész centinként hosszú vonás és alatta a szám.</p>
+  <details><summary>Tipp</summary><p>Menj végig a milliméteren: for mm in range(cm * 10 + 1). Egész centi: mm % 10 == 0, a száma: mm // 10.</p></details>
+</article>
+<article class="kartya" id="f3">
+  <div class="fej"><span class="szam">3.</span><h2>Óra</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-134.0 -134.0 268.0 268.0" role="img">
+<rect x="-134.0" y="-134.0" width="268.0" height="268.0" fill="white"/>
+<polygon points="0.0,120.0 23.4,117.7 45.9,110.9 66.7,99.8 84.9,84.9 99.8,66.7 110.9,45.9 117.7,23.4 120.0,-0.0 117.7,-23.4 110.9,-45.9 99.8,-66.7 84.9,-84.9 66.7,-99.8 45.9,-110.9 23.4,-117.7 0.0,-120.0 -23.4,-117.7 -45.9,-110.9 -66.7,-99.8 -84.9,-84.9 -99.8,-66.7 -110.9,-45.9 -117.7,-23.4 -120.0,-0.0 -117.7,23.4 -110.9,45.9 -99.8,66.7 -84.9,84.9 -66.7,99.8 -45.9,110.9 -23.4,117.7 -0.0,120.0" fill="white"/>
+<polyline points="0.0,120.0 23.4,117.7 45.9,110.9 66.7,99.8 84.9,84.9 99.8,66.7 110.9,45.9 117.7,23.4 120.0,-0.0 117.7,-23.4 110.9,-45.9 99.8,-66.7 84.9,-84.9 66.7,-99.8 45.9,-110.9 23.4,-117.7 0.0,-120.0 -23.4,-117.7 -45.9,-110.9 -66.7,-99.8 -84.9,-84.9 -99.8,-66.7 -110.9,-45.9 -117.7,-23.4 -120.0,-0.0 -117.7,23.4 -110.9,45.9 -99.8,66.7 -84.9,84.9 -66.7,99.8 -45.9,110.9 -23.4,117.7 -0.0,120.0" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,-106.0 0.0,-120.0" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="11.9,-113.4 12.5,-119.3" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="23.7,-111.5 24.9,-117.4" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="35.2,-108.4 37.1,-114.1" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="46.4,-104.1 48.8,-109.6" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="53.0,-91.8 60.0,-103.9" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="67.0,-92.2 70.5,-97.1" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="76.3,-84.7 80.3,-89.2" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="84.7,-76.3 89.2,-80.3" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="92.2,-67.0 97.1,-70.5" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="91.8,-53.0 103.9,-60.0" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="104.1,-46.4 109.6,-48.8" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="108.4,-35.2 114.1,-37.1" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="111.5,-23.7 117.4,-24.9" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="113.4,-11.9 119.3,-12.5" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="106.0,-0.0 120.0,-0.0" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="113.4,11.9 119.3,12.5" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="111.5,23.7 117.4,24.9" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="108.4,35.2 114.1,37.1" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="104.1,46.4 109.6,48.8" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="91.8,53.0 103.9,60.0" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="92.2,67.0 97.1,70.5" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="84.7,76.3 89.2,80.3" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="76.3,84.7 80.3,89.2" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="67.0,92.2 70.5,97.1" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="53.0,91.8 60.0,103.9" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="46.4,104.1 48.8,109.6" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="35.2,108.4 37.1,114.1" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="23.7,111.5 24.9,117.4" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="11.9,113.4 12.5,119.3" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,106.0 -0.0,120.0" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-11.9,113.4 -12.5,119.3" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-23.7,111.5 -24.9,117.4" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-35.2,108.4 -37.1,114.1" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-46.4,104.1 -48.8,109.6" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-53.0,91.8 -60.0,103.9" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-67.0,92.2 -70.5,97.1" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-76.3,84.7 -80.3,89.2" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-84.7,76.3 -89.2,80.3" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-92.2,67.0 -97.1,70.5" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-91.8,53.0 -103.9,60.0" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-104.1,46.4 -109.6,48.8" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-108.4,35.2 -114.1,37.1" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-111.5,23.7 -117.4,24.9" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-113.4,11.9 -119.3,12.5" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-106.0,-0.0 -120.0,-0.0" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-113.4,-11.9 -119.3,-12.5" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-111.5,-23.7 -117.4,-24.9" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-108.4,-35.2 -114.1,-37.1" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-104.1,-46.4 -109.6,-48.8" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-91.8,-53.0 -103.9,-60.0" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-92.2,-67.0 -97.1,-70.5" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-84.7,-76.3 -89.2,-80.3" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-76.3,-84.7 -80.3,-89.2" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-67.0,-92.2 -70.5,-97.1" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-53.0,-91.8 -60.0,-103.9" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-46.4,-104.1 -48.8,-109.6" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-35.2,-108.4 -37.1,-114.1" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-23.7,-111.5 -24.9,-117.4" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-11.9,-113.4 -12.5,-119.3" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.0" y="-71.3" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">1</text>
+<text x="76.2" y="-39.1" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">2</text>
+<text x="88.0" y="4.9" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">3</text>
+<text x="76.2" y="48.9" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">4</text>
+<text x="44.0" y="81.1" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">5</text>
+<text x="-0.0" y="92.9" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">6</text>
+<text x="-44.0" y="81.1" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">7</text>
+<text x="-76.2" y="48.9" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">8</text>
+<text x="-88.0" y="4.9" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">9</text>
+<text x="-76.2" y="-39.1" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">10</text>
+<text x="-44.0" y="-71.3" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">11</text>
+<text x="0.0" y="-83.1" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">12</text>
+<polyline points="0.0,-0.0 -67.5,39.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,-0.0 41.8,49.8" fill="none" stroke="black" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0.0" cy="-0.0" r="6.0" fill="red"/>
+</svg></div>
+  <p>Írj <code>ora(o, p)</code> függvényt, ami megrajzolja a számlapot és a két mutatót! A nagymutató percenként 6 fokot fordul, a kismutató óránként 30-at, percenként fél fokot. A kép: <code>ora(16, 40)</code>.</p>
+  <details><summary>Tipp</summary><p>Teknős-irány = 90 − óra-szög, mert az óra fentről, jobbra számol. A 16 óra a 4-esnél van: o % 12.</p></details>
+</article>
+<article class="kartya" id="f4">
+  <div class="fej"><span class="szam">4.</span><h2>Idő percben</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-253.5 -83.5 507.0 223.5" role="img">
+<rect x="-253.5" y="-83.5" width="507.0" height="223.5" fill="white"/>
+<polygon points="-170.0,70.0 -151.1,67.4 -133.6,59.8 -118.8,47.8 -107.8,32.2 -101.5,14.2 -100.2,-4.8 -104.0,-23.4 -112.8,-40.4 -125.8,-54.3 -142.1,-64.2 -160.5,-69.3 -179.5,-69.3 -197.9,-64.2 -214.2,-54.3 -227.2,-40.4 -236.0,-23.4 -239.8,-4.8 -238.5,14.2 -232.2,32.2 -221.2,47.8 -206.4,59.8 -188.9,67.4 -170.0,70.0" fill="white"/>
+<polyline points="-170.0,70.0 -151.1,67.4 -133.6,59.8 -118.8,47.8 -107.8,32.2 -101.5,14.2 -100.2,-4.8 -104.0,-23.4 -112.8,-40.4 -125.8,-54.3 -142.1,-64.2 -160.5,-69.3 -179.5,-69.3 -197.9,-64.2 -214.2,-54.3 -227.2,-40.4 -236.0,-23.4 -239.8,-4.8 -238.5,14.2 -232.2,32.2 -221.2,47.8 -206.4,59.8 -188.9,67.4 -170.0,70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-170.0,-60.0 -170.0,-70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-140.0,-52.0 -135.0,-60.6" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-118.0,-30.0 -109.4,-35.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-110.0,-0.0 -100.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-118.0,30.0 -109.4,35.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-140.0,52.0 -135.0,60.6" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-170.0,60.0 -170.0,70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,52.0 -205.0,60.6" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-222.0,30.0 -230.6,35.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,-0.0 -240.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-222.0,-30.0 -230.6,-35.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,-52.0 -205.0,-60.6" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-170.0,-0.0 -112.0,-0.0" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-170.0,-0.0 -134.9,-14.5" fill="none" stroke="black" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-170.0" y="100.3" font-family="Arial, sans-serif" font-size="21.3" font-weight="bold" text-anchor="middle" fill="black">2:15</text>
+<text x="-170.0" y="124.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">135 perc</text>
+<polygon points="0.0,70.0 18.9,67.4 36.4,59.8 51.2,47.8 62.2,32.2 68.5,14.2 69.8,-4.8 66.0,-23.4 57.2,-40.4 44.2,-54.3 27.9,-64.2 9.5,-69.3 -9.5,-69.3 -27.9,-64.2 -44.2,-54.3 -57.2,-40.4 -66.0,-23.4 -69.8,-4.8 -68.5,14.2 -62.2,32.2 -51.2,47.8 -36.4,59.8 -18.9,67.4 -0.0,70.0" fill="white"/>
+<polyline points="0.0,70.0 18.9,67.4 36.4,59.8 51.2,47.8 62.2,32.2 68.5,14.2 69.8,-4.8 66.0,-23.4 57.2,-40.4 44.2,-54.3 27.9,-64.2 9.5,-69.3 -9.5,-69.3 -27.9,-64.2 -44.2,-54.3 -57.2,-40.4 -66.0,-23.4 -69.8,-4.8 -68.5,14.2 -62.2,32.2 -51.2,47.8 -36.4,59.8 -18.9,67.4 -0.0,70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,-60.0 0.0,-70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="30.0,-52.0 35.0,-60.6" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="52.0,-30.0 60.6,-35.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="60.0,-0.0 70.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="52.0,30.0 60.6,35.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="30.0,52.0 35.0,60.6" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,60.0 -0.0,70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-30.0,52.0 -35.0,60.6" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-52.0,30.0 -60.6,35.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-60.0,-0.0 -70.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-52.0,-30.0 -60.6,-35.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-30.0,-52.0 -35.0,-60.6" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,-0.0 29.0,-50.2" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,-0.0 -33.7,17.5" fill="none" stroke="black" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="0.0" y="100.3" font-family="Arial, sans-serif" font-size="21.3" font-weight="bold" text-anchor="middle" fill="black">8:05</text>
+<text x="0.0" y="124.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">485 perc</text>
+<polygon points="170.0,70.0 188.9,67.4 206.4,59.8 221.2,47.8 232.2,32.2 238.5,14.2 239.8,-4.8 236.0,-23.4 227.2,-40.4 214.2,-54.3 197.9,-64.2 179.5,-69.3 160.5,-69.3 142.1,-64.2 125.8,-54.3 112.8,-40.4 104.0,-23.4 100.2,-4.8 101.5,14.2 107.8,32.2 118.8,47.8 133.6,59.8 151.1,67.4 170.0,70.0" fill="white"/>
+<polyline points="170.0,70.0 188.9,67.4 206.4,59.8 221.2,47.8 232.2,32.2 238.5,14.2 239.8,-4.8 236.0,-23.4 227.2,-40.4 214.2,-54.3 197.9,-64.2 179.5,-69.3 160.5,-69.3 142.1,-64.2 125.8,-54.3 112.8,-40.4 104.0,-23.4 100.2,-4.8 101.5,14.2 107.8,32.2 118.8,47.8 133.6,59.8 151.1,67.4 170.0,70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="170.0,-60.0 170.0,-70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,-52.0 205.0,-60.6" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="222.0,-30.0 230.6,-35.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="230.0,-0.0 240.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="222.0,30.0 230.6,35.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,52.0 205.0,60.6" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="170.0,60.0 170.0,70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="140.0,52.0 135.0,60.6" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="118.0,30.0 109.4,35.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="110.0,-0.0 100.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="118.0,-30.0 109.4,-35.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="140.0,-52.0 135.0,-60.6" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="170.0,-0.0 119.8,29.0" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="170.0,-0.0 194.4,29.1" fill="none" stroke="black" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="170.0" y="100.3" font-family="Arial, sans-serif" font-size="21.3" font-weight="bold" text-anchor="middle" fill="black">16:40</text>
+<text x="170.0" y="124.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">1000 perc</text>
+</svg></div>
+  <p>Most az órát az éjfél óta eltelt percekkel adjuk meg. Számold ki belőle az órát és a percet, rajzold meg a kis órát, és írd alá digitálisan is! 135, 485 és 1000 perc.</p>
+  <details><summary>Tipp</summary><p>o = perc // 60 és p = perc % 60. Vigyázz: 8:05 a helyes, nem 8:5!</p></details>
+</article>
+<article class="kartya" id="f5">
+  <div class="fej"><span class="szam">5.</span><h2>Sebességmérő</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-163.5 -163.5 327.0 210.5" role="img">
+<rect x="-163.5" y="-163.5" width="327.0" height="210.5" fill="white"/>
+<polygon points="150.0,-0.0 148.0,-24.7 141.9,-48.7 131.9,-71.4 118.4,-92.1 101.6,-110.4 82.0,-125.6 60.3,-137.4 36.8,-145.4 12.4,-149.5 -12.4,-149.5 -36.8,-145.4 -60.3,-137.4 -82.0,-125.6 -101.6,-110.4 -118.4,-92.1 -131.9,-71.4 -141.9,-48.7 -148.0,-24.7 -150.0,-0.0 150.0,-0.0" fill="whitesmoke"/>
+<polyline points="150.0,-0.0 148.0,-24.7 141.9,-48.7 131.9,-71.4 118.4,-92.1 101.6,-110.4 82.0,-125.6 60.3,-137.4 36.8,-145.4 12.4,-149.5 -12.4,-149.5 -36.8,-145.4 -60.3,-137.4 -82.0,-125.6 -101.6,-110.4 -118.4,-92.1 -131.9,-71.4 -141.9,-48.7 -148.0,-24.7 -150.0,-0.0 150.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-134.0,-0.0 -150.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-118.0" y="3.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">0</text>
+<polyline points="-140.3,-22.2 -148.2,-23.5" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-127.4,-41.4 -142.7,-46.4" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-112.2" y="-32.7" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">20</text>
+<polyline points="-126.5,-64.5 -133.7,-68.1" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-108.4,-78.8 -121.4,-88.2" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-95.5" y="-65.6" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">40</text>
+<polyline points="-100.4,-100.4 -106.1,-106.1" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-78.8,-108.4 -88.2,-121.4" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-69.4" y="-91.7" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">60</text>
+<polyline points="-64.5,-126.5 -68.1,-133.7" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-41.4,-127.4 -46.4,-142.7" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-36.5" y="-108.4" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">80</text>
+<polyline points="-22.2,-140.3 -23.5,-148.2" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,-134.0 0.0,-150.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="0.0" y="-114.2" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">100</text>
+<polyline points="22.2,-140.3 23.5,-148.2" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="41.4,-127.4 46.4,-142.7" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="36.5" y="-108.4" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">120</text>
+<polyline points="64.5,-126.5 68.1,-133.7" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="78.8,-108.4 88.2,-121.4" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="69.4" y="-91.7" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">140</text>
+<polyline points="100.4,-100.4 106.1,-106.1" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="108.4,-78.8 121.4,-88.2" fill="none" stroke="red" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="95.5" y="-65.6" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="red">160</text>
+<polyline points="126.5,-64.5 133.7,-68.1" fill="none" stroke="red" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="127.4,-41.4 142.7,-46.4" fill="none" stroke="red" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="112.2" y="-32.7" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="red">180</text>
+<polyline points="140.3,-22.2 148.2,-23.5" fill="none" stroke="red" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="134.0,-0.0 150.0,-0.0" fill="none" stroke="red" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118.0" y="3.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="red">200</text>
+<polyline points="0.0,-0.0 59.0,-115.8" fill="none" stroke="red" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0.0" cy="-0.0" r="9.0" fill="black"/>
+<text x="0.0" y="30.3" font-family="Arial, sans-serif" font-size="21.3" font-weight="bold" text-anchor="middle" fill="red">130 km/h</text>
+</svg></div>
+  <p>Írj <code>sebessegmero(seb)</code> függvényt! Félkör alakú skála 0 és 200 km/h között: 10-esével vonás, 20-asával szám, 160 fölött piros. A mutató a sebességnek megfelelő irányba áll.</p>
+  <details><summary>Tipp</summary><p>0 km/h → 180°, 200 km/h → 0°. Irány = 180 − seb / 200 * 180. Félkör: circle(150, 180).</p></details>
+</article>
+<article class="kartya" id="f6">
+  <div class="fej"><span class="szam">6.</span><h2>Hőmérő</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-91.0 -163.0 160.5 348.0" role="img">
+<rect x="-91.0" y="-163.0" width="160.5" height="348.0" fill="white"/>
+<polygon points="0.0,-0.0 -10.0,140.0 10.0,140.0 10.0,-150.0 -10.0,-150.0 -10.0,140.0" fill="white"/>
+<polyline points="-10.0,140.0 10.0,140.0 10.0,-150.0 -10.0,-150.0 -10.0,140.0" fill="none" stroke="gray" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-10.0,140.0 -5.0,145.0 5.0,145.0 5.0,-72.0 -5.0,-72.0 -5.0,145.0" fill="red"/>
+<polyline points="-5.0,145.0 5.0,145.0 5.0,-72.0 -5.0,-72.0 -5.0,145.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0.0" cy="155.0" r="18.0" fill="red"/>
+<polyline points="10.0,140.0 26.0,140.0" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32.0" y="143.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="start" fill="blue">-30</text>
+<polyline points="10.0,136.0 15.0,136.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,132.0 15.0,132.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,128.0 15.0,128.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,124.0 15.0,124.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,120.0 20.0,120.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,116.0 15.0,116.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,112.0 15.0,112.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,108.0 15.0,108.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,104.0 15.0,104.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,100.0 26.0,100.0" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32.0" y="103.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="start" fill="blue">-20</text>
+<polyline points="10.0,96.0 15.0,96.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,92.0 15.0,92.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,88.0 15.0,88.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,84.0 15.0,84.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,80.0 20.0,80.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,76.0 15.0,76.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,72.0 15.0,72.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,68.0 15.0,68.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,64.0 15.0,64.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,60.0 26.0,60.0" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32.0" y="63.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="start" fill="blue">-10</text>
+<polyline points="10.0,56.0 15.0,56.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,52.0 15.0,52.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,48.0 15.0,48.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,44.0 15.0,44.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,40.0 20.0,40.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,36.0 15.0,36.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,32.0 15.0,32.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,28.0 15.0,28.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,24.0 15.0,24.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,20.0 26.0,20.0" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32.0" y="23.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="start" fill="black">0</text>
+<polyline points="10.0,16.0 15.0,16.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,12.0 15.0,12.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,8.0 15.0,8.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,4.0 15.0,4.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-0.0 20.0,-0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-4.0 15.0,-4.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-8.0 15.0,-8.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-12.0 15.0,-12.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-16.0 15.0,-16.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-20.0 26.0,-20.0" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32.0" y="-16.2" font-family="Arial, sans-serif" font-size="14.6" text-anchor="start" fill="red">10</text>
+<polyline points="10.0,-24.0 15.0,-24.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-28.0 15.0,-28.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-32.0 15.0,-32.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-36.0 15.0,-36.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-40.0 20.0,-40.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-44.0 15.0,-44.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-48.0 15.0,-48.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-52.0 15.0,-52.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-56.0 15.0,-56.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-60.0 26.0,-60.0" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32.0" y="-56.2" font-family="Arial, sans-serif" font-size="14.6" text-anchor="start" fill="red">20</text>
+<polyline points="10.0,-64.0 15.0,-64.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-68.0 15.0,-68.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-72.0 15.0,-72.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-76.0 15.0,-76.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-80.0 20.0,-80.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-84.0 15.0,-84.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-88.0 15.0,-88.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-92.0 15.0,-92.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-96.0 15.0,-96.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-100.0 26.0,-100.0" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32.0" y="-96.2" font-family="Arial, sans-serif" font-size="14.6" text-anchor="start" fill="red">30</text>
+<polyline points="10.0,-104.0 15.0,-104.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-108.0 15.0,-108.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-112.0 15.0,-112.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-116.0 15.0,-116.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-120.0 20.0,-120.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-124.0 15.0,-124.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-128.0 15.0,-128.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-132.0 15.0,-132.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-136.0 15.0,-136.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,-140.0 26.0,-140.0" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32.0" y="-136.2" font-family="Arial, sans-serif" font-size="14.6" text-anchor="start" fill="red">40</text>
+<text x="-25.0" y="-68.1" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="end" fill="black">23 °C</text>
+</svg></div>
+  <p>Írj <code>homero(fok)</code> függvényt! −30 és +40 fok között fokonként vonás, 5-nél hosszabb, 10-nél még hosszabb és szám is. A piros higanyszál a mért fokig ér. A negatív számok kékek, a pozitívak pirosak.</p>
+  <details><summary>Tipp</summary><p>A −30 fok legyen alul. Magasság = alja + (fok + 30) * 4. A +30 az eltolás: így a legkisebb érték is 0-ról indul.</p></details>
+</article>
+<article class="kartya" id="f7">
+  <div class="fej"><span class="szam">7.</span><h2>Heti hőmérséklet</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-243.0 -122.0 456.0 249.0" role="img">
+<rect x="-243.0" y="-122.0" width="456.0" height="249.0" fill="white"/>
+<polyline points="-230.0,-0.0 200.0,-0.0" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-210.0,-0.0 -170.0,-0.0 -170.0,-45.0 -210.0,-45.0 -210.0,-0.0" fill="tomato"/>
+<polyline points="-210.0,-0.0 -170.0,-0.0 -170.0,-45.0 -210.0,-45.0 -210.0,-0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-190.0" y="-52.5" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" text-anchor="middle" fill="black">3</text>
+<text x="-190.0" y="111.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">H</text>
+<polygon points="-150.0,-0.0 -110.0,-0.0 -110.0,30.0 -150.0,30.0 -150.0,-0.0" fill="cornflowerblue"/>
+<polyline points="-150.0,-0.0 -110.0,-0.0 -110.0,30.0 -150.0,30.0 -150.0,-0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-130.0" y="46.5" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" text-anchor="middle" fill="black">-2</text>
+<text x="-130.0" y="111.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">K</text>
+<polygon points="-90.0,-0.0 -50.0,-0.0 -50.0,75.0 -90.0,75.0 -90.0,-0.0" fill="cornflowerblue"/>
+<polyline points="-90.0,-0.0 -50.0,-0.0 -50.0,75.0 -90.0,75.0 -90.0,-0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-70.0" y="91.5" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" text-anchor="middle" fill="black">-5</text>
+<text x="-70.0" y="111.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">Sze</text>
+<polygon points="-30.0,-0.0 10.0,-0.0 10.0,-15.0 -30.0,-15.0 -30.0,-0.0" fill="tomato"/>
+<polyline points="-30.0,-0.0 10.0,-0.0 10.0,-15.0 -30.0,-15.0 -30.0,-0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-10.0" y="-22.5" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" text-anchor="middle" fill="black">1</text>
+<text x="-10.0" y="111.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">Cs</text>
+<polygon points="30.0,-0.0 70.0,-0.0 70.0,-90.0 30.0,-90.0 30.0,-0.0" fill="tomato"/>
+<polyline points="30.0,-0.0 70.0,-0.0 70.0,-90.0 30.0,-90.0 30.0,-0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50.0" y="-97.5" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" text-anchor="middle" fill="black">6</text>
+<text x="50.0" y="111.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">P</text>
+<polygon points="90.0,-0.0 130.0,-0.0 130.0,-0.0 90.0,-0.0 90.0,-0.0" fill="tomato"/>
+<polyline points="90.0,-0.0 130.0,-0.0 130.0,-0.0 90.0,-0.0 90.0,-0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="110.0" y="-7.5" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" text-anchor="middle" fill="black">0</text>
+<text x="110.0" y="111.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">Szo</text>
+<polygon points="150.0,-0.0 190.0,-0.0 190.0,15.0 150.0,15.0 150.0,-0.0" fill="cornflowerblue"/>
+<polyline points="150.0,-0.0 190.0,-0.0 190.0,15.0 150.0,15.0 150.0,-0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="170.0" y="31.5" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" text-anchor="middle" fill="black">-1</text>
+<text x="170.0" y="111.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="middle" fill="black">V</text>
+</svg></div>
+  <p>Egy hét hőmérsékletei egy listában: <code>[3, -2, -5, 1, 6, 0, -1]</code>. Rajzolj oszlopdiagramot! A fagypont fölötti oszlop piros és felfelé nő, a fagyos kék és lefelé. Írd ki az értékeket és a napokat is.</p>
+  <details><summary>Tipp</summary><p>forward(-30) hátrafelé megy. Ha az oszlop magassága f * 15, a negatív oszlop magától lefelé nő!</p></details>
+</article>
+<article class="kartya" id="f8">
+  <div class="fej"><span class="szam">8.</span><h2>Címletezés</h2><span class="szint sz3" title="Nehéz">★★★</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-242.5 -163.3 276.5 332.3" role="img">
+<rect x="-242.5" y="-163.3" width="276.5" height="332.3" fill="white"/>
+<text x="-230.0" y="-134.7" font-family="Arial, sans-serif" font-size="21.3" font-weight="bold" text-anchor="start" fill="black">47800 Ft</text>
+<polygon points="-230.0,-85.0 -150.0,-85.0 -150.0,-117.0 -230.0,-117.0 -230.0,-85.0" fill="mediumpurple"/>
+<polyline points="-230.0,-85.0 -150.0,-85.0 -150.0,-117.0 -230.0,-117.0 -230.0,-85.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-190.0" y="-96.2" font-family="Arial, sans-serif" font-size="14.6" font-weight="bold" text-anchor="middle" fill="black">20000</text>
+<polygon points="-140.0,-85.0 -60.0,-85.0 -60.0,-117.0 -140.0,-117.0 -140.0,-85.0" fill="mediumpurple"/>
+<polyline points="-140.0,-85.0 -60.0,-85.0 -60.0,-117.0 -140.0,-117.0 -140.0,-85.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-100.0" y="-96.2" font-family="Arial, sans-serif" font-size="14.6" font-weight="bold" text-anchor="middle" fill="black">20000</text>
+<text x="-15.0" y="-96.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="start" fill="black">2 db</text>
+<polygon points="-230.0,-43.0 -150.0,-43.0 -150.0,-75.0 -230.0,-75.0 -230.0,-43.0" fill="plum"/>
+<polyline points="-230.0,-43.0 -150.0,-43.0 -150.0,-75.0 -230.0,-75.0 -230.0,-43.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-190.0" y="-54.2" font-family="Arial, sans-serif" font-size="14.6" font-weight="bold" text-anchor="middle" fill="black">5000</text>
+<text x="-15.0" y="-54.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="start" fill="black">1 db</text>
+<polygon points="-230.0,-1.0 -150.0,-1.0 -150.0,-33.0 -230.0,-33.0 -230.0,-1.0" fill="burlywood"/>
+<polyline points="-230.0,-1.0 -150.0,-1.0 -150.0,-33.0 -230.0,-33.0 -230.0,-1.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-190.0" y="-12.2" font-family="Arial, sans-serif" font-size="14.6" font-weight="bold" text-anchor="middle" fill="black">2000</text>
+<text x="-15.0" y="-12.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="start" fill="black">1 db</text>
+<polygon points="-230.0,41.0 -150.0,41.0 -150.0,9.0 -230.0,9.0 -230.0,41.0" fill="khaki"/>
+<polyline points="-230.0,41.0 -150.0,41.0 -150.0,9.0 -230.0,9.0 -230.0,41.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-190.0" y="29.8" font-family="Arial, sans-serif" font-size="14.6" font-weight="bold" text-anchor="middle" fill="black">500</text>
+<text x="-15.0" y="29.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="start" fill="black">1 db</text>
+<circle cx="-212.0" cy="67.0" r="16.0" fill="silver"/>
+<text x="-212.0" y="71.4" font-family="Arial, sans-serif" font-size="12.0" font-weight="bold" text-anchor="middle" fill="black">200</text>
+<text x="-15.0" y="71.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="start" fill="black">1 db</text>
+<circle cx="-212.0" cy="109.0" r="16.0" fill="gold"/>
+<text x="-212.0" y="113.4" font-family="Arial, sans-serif" font-size="12.0" font-weight="bold" text-anchor="middle" fill="black">100</text>
+<text x="-15.0" y="113.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="start" fill="black">1 db</text>
+<text x="-230.0" y="153.5" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" text-anchor="start" fill="black">Összesen 7 db</text>
+</svg></div>
+  <p>Írj <code>cimlet(osszeg)</code> függvényt! Fizesd ki az összeget a lehető legkevesebb pénzzel (20000, 10000, 5000, 2000, 1000, 500, 200, 100 Ft). Az azonos címletek egymás mellé kerülnek. 500-tól bankjegy, alatta érme. A kép: 47800 Ft.</p>
+  <details><summary>Tipp</summary><p>Mindig a legnagyobb címlettel kezdj. Hány darab kell: osszeg // cimlet. Ami marad: osszeg % cimlet.</p></details>
+</article>
+<article class="kartya" id="f9">
+  <div class="fej"><span class="szam">9.</span><h2>Kördiagram</h2><span class="szint sz3" title="Nehéz">★★★</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-222.9 -133.0 465.3 265.8" role="img">
+<rect x="-222.9" y="-133.0" width="465.3" height="265.8" fill="white"/>
+<polygon points="-90.0,-0.0 -90.0,-120.0 -112.9,-117.8 -135.0,-111.2 -155.5,-100.6 -173.5,-86.2 -188.4,-68.7 -199.7,-48.6 -207.0,-26.7 -209.9,-3.8 -208.5,19.2 -202.6,41.4 -192.6,62.2 -178.8,80.7 -161.8,96.2 -142.1,108.1 -90.0,-0.0" fill="deepskyblue"/>
+<polyline points="-90.0,-0.0 -90.0,-120.0 -112.9,-117.8 -135.0,-111.2 -155.5,-100.6 -173.5,-86.2 -188.4,-68.7 -199.7,-48.6 -207.0,-26.7 -209.9,-3.8 -208.5,19.2 -202.6,41.4 -192.6,62.2 -178.8,80.7 -161.8,96.2 -142.1,108.1 -90.0,-0.0" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.0" cy="-68.0" r="11.0" fill="deepskyblue"/>
+<text x="90.0" y="-63.8" font-family="Arial, sans-serif" font-size="17.3" text-anchor="start" fill="black">Balaton: 43 %</text>
+<polygon points="-90.0,-0.0 -142.1,108.1 -120.0,116.2 -96.7,119.8 -73.2,118.8 -50.4,113.3 -29.0,103.4 -10.0,89.5 5.9,72.2 18.1,52.1 -90.0,-0.0" fill="seagreen"/>
+<polyline points="-90.0,-0.0 -142.1,108.1 -120.0,116.2 -96.7,119.8 -73.2,118.8 -50.4,113.3 -29.0,103.4 -10.0,89.5 5.9,72.2 18.1,52.1 -90.0,-0.0" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.0" cy="-28.0" r="11.0" fill="seagreen"/>
+<text x="90.0" y="-23.8" font-family="Arial, sans-serif" font-size="17.3" text-anchor="start" fill="black">Mátra: 25 %</text>
+<polygon points="-90.0,-0.0 18.1,52.1 25.9,31.1 29.7,9.0 29.2,-13.4 24.7,-35.4 16.1,-56.1 3.8,-74.8 -90.0,-0.0" fill="tomato"/>
+<polyline points="-90.0,-0.0 18.1,52.1 25.9,31.1 29.7,9.0 29.2,-13.4 24.7,-35.4 16.1,-56.1 3.8,-74.8 -90.0,-0.0" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.0" cy="12.0" r="11.0" fill="tomato"/>
+<text x="90.0" y="16.2" font-family="Arial, sans-serif" font-size="17.3" text-anchor="start" fill="black">Budapest: 18 %</text>
+<polygon points="-90.0,-0.0 3.8,-74.8 -11.0,-90.4 -28.5,-103.0 -47.8,-112.3 -68.6,-118.1 -90.0,-120.0 -90.0,-0.0" fill="gold"/>
+<polyline points="-90.0,-0.0 3.8,-74.8 -11.0,-90.4 -28.5,-103.0 -47.8,-112.3 -68.6,-118.1 -90.0,-120.0 -90.0,-0.0" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.0" cy="52.0" r="11.0" fill="gold"/>
+<text x="90.0" y="56.2" font-family="Arial, sans-serif" font-size="17.3" text-anchor="start" fill="black">Pécs: 14 %</text>
+</svg></div>
+  <p>Az osztálykirándulásra 28 szavazat jött: Balaton 12, Mátra 7, Budapest 5, Pécs 4. Rajzolj kördiagramot, mellé jelmagyarázatot százalékkal!</p>
+  <details><summary>Tipp</summary><p>Egy szelet szöge: db / összes * 360. Szelet: ki a körre, left(90), circle(r, szog), vissza középre. Százalék: round(db / osszes * 100).</p></details>
+</article>
+<article class="kartya" id="f10">
+  <div class="fej"><span class="szam">10.</span><h2>Kádak</h2><span class="szint sz3" title="Nehéz">★★★</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-235.0 -115.0 350.0 155.0" role="img">
+<rect x="-235.0" y="-115.0" width="350.0" height="155.0" fill="white"/>
+<polygon points="-220.0,-0.0 -140.0,-0.0 -140.0,-100.0 -220.0,-100.0 -220.0,-0.0" fill="lightskyblue"/>
+<polyline points="-220.0,-0.0 -140.0,-0.0 -140.0,-100.0 -220.0,-100.0 -220.0,-0.0" fill="none" stroke="steelblue" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-220.0,-100.0 -220.0,-0.0 -140.0,-0.0 -140.0,-100.0" fill="none" stroke="dimgray" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-180.0" y="24.5" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" text-anchor="middle" fill="dimgray">640 l</text>
+<polygon points="-100.0,-0.0 -20.0,-0.0 -20.0,-100.0 -100.0,-100.0 -100.0,-0.0" fill="lightskyblue"/>
+<polyline points="-100.0,-0.0 -20.0,-0.0 -20.0,-100.0 -100.0,-100.0 -100.0,-0.0" fill="none" stroke="steelblue" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,-100.0 -100.0,-0.0 -20.0,-0.0 -20.0,-100.0" fill="none" stroke="dimgray" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-60.0" y="24.5" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" text-anchor="middle" fill="dimgray">640 l</text>
+<polygon points="20.0,-0.0 100.0,-0.0 100.0,-34.4 20.0,-34.4 20.0,-0.0" fill="lightskyblue"/>
+<polyline points="20.0,-0.0 100.0,-0.0 100.0,-34.4 20.0,-34.4 20.0,-0.0" fill="none" stroke="steelblue" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="20.0,-100.0 20.0,-0.0 100.0,-0.0 100.0,-100.0" fill="none" stroke="dimgray" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.0" y="24.5" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" text-anchor="middle" fill="dimgray">220 l</text>
+</svg></div>
+  <p>Szorgalmi! A négyzet alapú kád alja szel × szel cm, magassága mag cm. Ha a víz nem fér bele, a maradék a következő kádba kerül. Írj <code>kadak(szel, mag, viz)</code> függvényt! A kép: <code>kadak(80, 100, 1500)</code>, egy kádba 640 liter fér.</p>
+  <details><summary>Tipp</summary><p>Térfogat literben: szel * szel * mag / 1000. A víz magassága: liter * 1000 / (szel * szel). Ciklus: while viz &gt; 0:</p></details>
+</article>
+</main>
+<footer>Nem kell pontosan egyformának lennie. Ha kész vagy, próbáld ki más számokkal is: más időpont, más hőmérséklet, más összeg!</footer>
+</div>
+</body>
+</html>
