@@ -392,7 +392,7 @@ t.done()</pre></details>
 </div>
 </section>
 </div>
-<section class="sorozat" id="gyakorlas"><h2>Gyakorló feladatok</h2><p>A képek csak egy lehetséges eredményt mutatnak. A tiéd más lesz, és ez így van jól! A csillagok a nehézséget jelzik. Ha elakadsz, nyisd ki a tippet.</p><h3>🏁 A verseny továbbfejlesztése</h3><p>Mindegyik a lecke teljes programjából indul. Mentsd el külön fájlba, hogy a régi is megmaradjon!</p></section>
+<section class="sorozat" id="gyakorlas"><h2>Gyakorló feladatok</h2><p>A képek csak egy lehetséges eredményt mutatnak. A tiéd más lesz, és ez így van jól! A csillagok a nehézséget jelzik. Ha elakadsz, nyisd ki a tippet.</p><h3>🏁 A verseny továbbfejlesztése</h3><p>Az első öt a lecke teljes programjából indul. Mentsd el külön fájlba, hogy a régi is megmaradjon!</p></section>
 <div class="racs">
 <article class="kartya" id="f1">
   <div class="fej"><span class="szam">1.</span><h2>Öt versenyző</h2><span class="szint sz1" title="Bemelegítő">★☆☆</span></div>
@@ -526,11 +526,77 @@ t.done()</pre></details>
   <p>Rendezz 3 futamot egymás után! Minden futam győztese 1 pontot kap. A végén írd ki mindenki pontjait és a bajnokot.</p>
   <details><summary>Tipp</summary><p>Tedd a versenyt egy futam() függvénybe. Ez visszaküldi a teknősöket a rajtra, és visszaadja (return) a győztes sorszámát. Pontok: pontok = [0, 0, 0, 0], és pontok[gy] = pontok[gy] + 1. A bajnok: pontok.index(max(pontok)).</p></details>
 </article>
+<article class="kartya" id="f6">
+  <div class="fej"><span class="szam">6.</span><h2>Igazságos-e a verseny?</h2><span class="szint sz3" title="Nehéz">★★★</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-297.5 -150.6 584.2 282.6" role="img">
+<rect x="-297.5" y="-150.6" width="584.2" height="282.6" fill="white"/>
+<text x="-165.0" y="-124.1" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">Régi szabály</text>
+<polygon points="-280.0,100.0 -230.0,100.0 -230.0,-36.8 -280.0,-36.8 -280.0,100.0" fill="red"/>
+<polyline points="-280.0,100.0 -230.0,100.0 -230.0,-36.8 -280.0,-36.8 -280.0,100.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-255.0" y="-44.0" font-family="Arial, sans-serif" font-size="14.6" font-weight="bold" text-anchor="middle" fill="black">27 %</text>
+<text x="-255.0" y="116.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">piros</text>
+<polygon points="-220.0,100.0 -170.0,100.0 -170.0,-32.5 -220.0,-32.5 -220.0,100.0" fill="blue"/>
+<polyline points="-220.0,100.0 -170.0,100.0 -170.0,-32.5 -220.0,-32.5 -220.0,100.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-195.0" y="-39.7" font-family="Arial, sans-serif" font-size="14.6" font-weight="bold" text-anchor="middle" fill="black">26 %</text>
+<text x="-195.0" y="116.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">kék</text>
+<polygon points="-160.0,100.0 -110.0,100.0 -110.0,-20.1 -160.0,-20.1 -160.0,100.0" fill="green"/>
+<polyline points="-160.0,100.0 -110.0,100.0 -110.0,-20.1 -160.0,-20.1 -160.0,100.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-135.0" y="-27.3" font-family="Arial, sans-serif" font-size="14.6" font-weight="bold" text-anchor="middle" fill="black">24 %</text>
+<text x="-135.0" y="116.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">zöld</text>
+<polygon points="-100.0,100.0 -50.0,100.0 -50.0,-10.7 -100.0,-10.7 -100.0,100.0" fill="orange"/>
+<polyline points="-100.0,100.0 -50.0,100.0 -50.0,-10.7 -100.0,-10.7 -100.0,100.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-75.0" y="-17.9" font-family="Arial, sans-serif" font-size="14.6" font-weight="bold" text-anchor="middle" fill="black">22 %</text>
+<text x="-75.0" y="116.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">narancs</text>
+<polyline points="-285.0,-25.0 -275.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-265.0,-25.0 -255.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-245.0,-25.0 -235.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-225.0,-25.0 -215.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-205.0,-25.0 -195.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-185.0,-25.0 -175.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-165.0,-25.0 -155.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-145.0,-25.0 -135.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-125.0,-25.0 -115.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-105.0,-25.0 -95.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-85.0,-25.0 -75.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-65.0,-25.0 -55.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="155.0" y="-124.1" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">Új szabály</text>
+<polygon points="40.0,100.0 90.0,100.0 90.0,-28.1 40.0,-28.1 40.0,100.0" fill="red"/>
+<polyline points="40.0,100.0 90.0,100.0 90.0,-28.1 40.0,-28.1 40.0,100.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="65.0" y="-35.3" font-family="Arial, sans-serif" font-size="14.6" font-weight="bold" text-anchor="middle" fill="black">26 %</text>
+<text x="65.0" y="116.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">piros</text>
+<polygon points="100.0,100.0 150.0,100.0 150.0,-20.5 100.0,-20.6 100.0,100.0" fill="blue"/>
+<polyline points="100.0,100.0 150.0,100.0 150.0,-20.5 100.0,-20.6 100.0,100.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="125.0" y="-27.8" font-family="Arial, sans-serif" font-size="14.6" font-weight="bold" text-anchor="middle" fill="black">24 %</text>
+<text x="125.0" y="116.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">kék</text>
+<polygon points="160.0,100.0 210.0,100.0 210.0,-26.1 160.0,-26.1 160.0,100.0" fill="green"/>
+<polyline points="160.0,100.0 210.0,100.0 210.0,-26.1 160.0,-26.1 160.0,100.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="185.0" y="-33.3" font-family="Arial, sans-serif" font-size="14.6" font-weight="bold" text-anchor="middle" fill="black">25 %</text>
+<text x="185.0" y="116.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">zöld</text>
+<polygon points="220.0,100.0 270.0,100.0 270.0,-25.3 220.0,-25.3 220.0,100.0" fill="orange"/>
+<polyline points="220.0,100.0 270.0,100.0 270.0,-25.3 220.0,-25.3 220.0,100.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="245.0" y="-32.5" font-family="Arial, sans-serif" font-size="14.6" font-weight="bold" text-anchor="middle" fill="black">25 %</text>
+<text x="245.0" y="116.8" font-family="Arial, sans-serif" font-size="14.6" text-anchor="middle" fill="black">narancs</text>
+<polyline points="35.0,-25.0 45.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="55.0,-25.0 65.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,-25.0 85.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="95.0,-25.0 105.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="115.0,-25.0 125.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="135.0,-25.0 145.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="155.0,-25.0 165.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175.0,-25.0 185.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="195.0,-25.0 205.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="215.0,-25.0 225.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="235.0,-25.0 245.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="255.0,-25.0 265.0,-25.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</svg></div>
+  <p>Ha egy körben többen is átérnek a célon, mindig a listában előrébb álló nyer, akkor is, ha a másik messzebb jutott. Járj utána, mennyit számít ez! Futtass le 10&nbsp;000 versenyt rajzolás nélkül, és rajzold ki oszlopdiagramon, ki hány százalékban nyert. Aztán javítsd ki a szabályt: a kör végén az nyerjen, aki a legmesszebb jutott. Most már igazságos?</p>
+  <details><summary>Tipp</summary><p>Rajzolás nélkül sokkal gyorsabb: teknősök helyett egy helyek = [0, 0, 0, 0] lista tárolja, ki hol tart. A lépés: helyek[i] = helyek[i] + random.randint(1, 10). Igazságos versenyben mindenki kb. 25 %-ban nyer. Az új szabály: while max(helyek) &lt; 400:, a győztes pedig helyek.index(max(helyek)).</p></details>
+</article>
 </div>
 <section class="sorozat" id="muveszet"><h3>🎨 Generatív művészet</h3><p>Itt a véletlen a művész: minden futtatás új képet fest. <b>A végén kiállítás lesz:</b> a legszebb képedet hagyd kint a képernyőn, adj neki címet, és körbejárunk. Mindenki szavazhat a kedvencére!</p></section>
 <div class="racs">
-<article class="kartya" id="f6">
-  <div class="fej"><span class="szam">6.</span><h2>Csillagos ég</h2><span class="szint sz1" title="Bemelegítő">★☆☆</span></div>
+<article class="kartya" id="f7">
+  <div class="fej"><span class="szam">7.</span><h2>Csillagos ég</h2><span class="szint sz1" title="Bemelegítő">★☆☆</span></div>
   <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-312.0 -212.5 622.5 427.0" role="img">
 <rect x="-312.0" y="-212.5" width="622.5" height="427.0" fill="midnightblue"/>
 <circle cx="-163.0" cy="-91.0" r="0.5" fill="lightyellow"/>
@@ -689,8 +755,8 @@ t.done()</pre></details>
   <p>Sötétkék háttérre rajzolj 150 csillagot véletlen helyre, véletlen méretben és véletlen színben! A sarokba jöhet egy holdsarló.</p>
   <details><summary>Tipp</summary><p>Háttér: t.bgcolor(&quot;midnightblue&quot;). Csillag: t.goto(x, y), aztán t.dot(meret, szin). Szín: random.choice([&quot;white&quot;, &quot;lightyellow&quot;, &quot;lightblue&quot;]). Holdsarló: egy sárga pötty, és rá kicsit elcsúsztatva egy háttérszínű.</p></details>
 </article>
-<article class="kartya" id="f7">
-  <div class="fej"><span class="szam">7.</span><h2>Buborékok</h2><span class="szint sz1" title="Bemelegítő">★☆☆</span></div>
+<article class="kartya" id="f8">
+  <div class="fej"><span class="szam">8.</span><h2>Buborékok</h2><span class="szint sz1" title="Bemelegítő">★☆☆</span></div>
   <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-303.3 -217.9 592.3 458.4" role="img">
 <rect x="-303.3" y="-217.9" width="592.3" height="458.4" fill="white"/>
 <polyline points="41.0,166.0 48.3,164.4 54.4,160.0 58.1,153.6 58.9,146.1 56.6,139.0 51.6,133.4 44.7,130.4 37.3,130.4 30.4,133.4 25.4,139.0 23.1,146.1 23.9,153.6 27.6,160.0 33.7,164.4 41.0,166.0" fill="none" stroke="deepskyblue" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
@@ -737,8 +803,8 @@ t.done()</pre></details>
   <p>Rajzolj 40 buborékot (kört) véletlen helyre, véletlen mérettel és véletlen színnel!</p>
   <details><summary>Tipp</summary><p>A random.choice(szinek) egy véletlen elemet ad a listából. A circle(r) a kör aljáról indul. Ha (x, y) a kör közepe, akkor az (x, y − r) pontból indulj.</p></details>
 </article>
-<article class="kartya" id="f8">
-  <div class="fej"><span class="szam">8.</span><h2>Virágmező</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
+<article class="kartya" id="f9">
+  <div class="fej"><span class="szam">9.</span><h2>Virágmező</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
   <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-312.5 -197.0 625.0 429.5" role="img">
 <rect x="-312.5" y="-197.0" width="625.0" height="429.5" fill="lightskyblue"/>
 <polygon points="-300.0,220.0 300.0,220.0 300.0,-60.0 -300.0,-60.0 -300.0,220.0" fill="mediumseagreen"/>
@@ -948,8 +1014,8 @@ t.done()</pre></details>
   <p>Írj <code>virag(x, y, meret, szin)</code> függvényt: szár, 6 szirom körben, sárga közép. Szórj szét 25 virágot véletlen helyre, véletlen méretben és színben!</p>
   <details><summary>Tipp</summary><p>Szirmok: for i in range(6):. Mindegyiknél menj a virág közepére, setheading(i * 60), forward(meret), és ott rajzolj egy pöttyöt.</p></details>
 </article>
-<article class="kartya" id="f9">
-  <div class="fej"><span class="szam">9.</span><h2>Véletlen séta</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
+<article class="kartya" id="f10">
+  <div class="fej"><span class="szam">10.</span><h2>Véletlen séta</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
   <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-170.0 -122.0 304.0 292.0" role="img">
 <rect x="-170.0" y="-122.0" width="304.0" height="292.0" fill="white"/>
 <polyline points="0.0,-0.0 0.0,-12.0 12.0,-12.0 0.0,-12.0 12.0,-12.0 12.0,-0.0 12.0,12.0 12.0,24.0 12.0,36.0 12.0,24.0 24.0,24.0 24.0,36.0 36.0,36.0 36.0,48.0 36.0,60.0 48.0,60.0 48.0,72.0 36.0,72.0 36.0,60.0 48.0,60.0 36.0,60.0 48.0,60.0 60.0,60.0 72.0,60.0 84.0,60.0 84.0,72.0 84.0,60.0 84.0,72.0 96.0,72.0 96.0,60.0 96.0,72.0 96.0,84.0 96.0,72.0 84.0,72.0 84.0,60.0 84.0,48.0 84.0,60.0 72.0,60.0 84.0,60.0 84.0,72.0 96.0,72.0 96.0,60.0 84.0,60.0 96.0,60.0 84.0,60.0 84.0,72.0 84.0,60.0 72.0,60.0 60.0,60.0 60.0,72.0 60.0,84.0 72.0,84.0 72.0,96.0 72.0,84.0 72.0,96.0 72.0,108.0 72.0,96.0 60.0,96.0 48.0,96.0 60.0,96.0 60.0,108.0 72.0,108.0 72.0,96.0 72.0,108.0 60.0,108.0 60.0,120.0 72.0,120.0 72.0,132.0 84.0,132.0 72.0,132.0 72.0,144.0 72.0,132.0 72.0,120.0 72.0,108.0 84.0,108.0 84.0,96.0 84.0,84.0 84.0,96.0 72.0,96.0 60.0,96.0 60.0,108.0 48.0,108.0 60.0,108.0 60.0,120.0 60.0,108.0 60.0,96.0 60.0,108.0 72.0,108.0 72.0,120.0 60.0,120.0 60.0,108.0 60.0,120.0 60.0,132.0 48.0,132.0 48.0,144.0 36.0,144.0 48.0,144.0 36.0,144.0 36.0,156.0 48.0,156.0 48.0,144.0" fill="none" stroke="crimson" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
@@ -962,8 +1028,8 @@ t.done()</pre></details>
   <p>A teknős 600-szor lép 12-t, és minden lépés előtt véletlenül választ irányt: jobbra, fel, balra vagy le. 100 lépésenként váltson színt!</p>
   <details><summary>Tipp</summary><p>Irány: t.setheading(random.choice([0, 90, 180, 270])). Színváltás: if i % 100 == 0:. Ha kiérne a képről, lépjen vissza: abs(t.xcor()) &gt; 240.</p></details>
 </article>
-<article class="kartya" id="f10">
-  <div class="fej"><span class="szam">10.</span><h2>Véletlen labirintus</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
+<article class="kartya" id="f11">
+  <div class="fej"><span class="szam">11.</span><h2>Véletlen labirintus</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
   <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-263.5 -188.5 527.0 377.0" role="img">
 <rect x="-263.5" y="-188.5" width="527.0" height="377.0" fill="white"/>
 <polyline points="-250.0,175.0 -225.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
@@ -1250,8 +1316,8 @@ t.done()</pre></details>
   <p>Oszd fel a képet 20 × 14 kis négyzetre! Mindegyikbe húzz egy átlót: fej vagy írás alapján vagy így: /, vagy így: \. Meglepő, de labirintus lesz belőle!</p>
   <details><summary>Tipp</summary><p>Két egymásba ágyazott ciklus kell: sor és oszlop. Fej vagy írás: if random.randint(0, 1) == 0:. Az egyik átló a bal alsó sarokból a jobb felsőbe megy, a másik a bal felsőből a jobb alsóba.</p></details>
 </article>
-<article class="kartya" id="f11">
-  <div class="fej"><span class="szam">11.</span><h2>Saját mű a kiállításra</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
+<article class="kartya" id="f12">
+  <div class="fej"><span class="szam">12.</span><h2>Saját mű a kiállításra</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
   <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-312.5 -157.5 625.0 370.0" role="img">
 <rect x="-312.5" y="-157.5" width="625.0" height="370.0" fill="lightsalmon"/>
 <circle cx="-132.0" cy="-60.0" r="55.0" fill="gold"/>
