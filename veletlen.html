@@ -32,7 +32,6 @@ h1{font:800 clamp(2rem,5vw,3.2rem)/1.05 var(--display);margin:0;text-wrap:balanc
 .lead{margin:0;max-width:62ch;color:var(--halvany);font-size:1.1rem}
 .lead b{color:var(--tinta)}
 code{font:500 .9em var(--mono)}
-code,pre{font-variant-ligatures:none}
 .puska{background:var(--lap);border:1px solid var(--vonal);border-radius:10px;padding:14px 18px;margin-bottom:28px;overflow-x:auto}
 .puska h3{margin:0 0 8px;font:600 .8rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--halvany)}
 .puska ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font:500 .88rem var(--mono)}
@@ -78,6 +77,8 @@ ul.lista{margin:0;padding-left:20px;display:grid;gap:6px}
 .koord .t{stroke:var(--halvany)}
 .koord .r{stroke:var(--vonal)}
 .koord .h{fill:var(--zold)}
+/* a kódban minden jel úgy látsszon, ahogy begépeljük (ne legyen == -> ═) */
+code,pre,pre *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 .sorozat{margin:40px 0 14px;display:grid;gap:6px}
 .sorozat h2{font:800 clamp(1.5rem,3.5vw,2rem)/1.1 var(--display);flex:none}
 .sorozat h3{font:600 1.25rem var(--display);margin:10px 0 0}
@@ -102,8 +103,8 @@ details.teljes pre{margin-top:8px}
 <body>
 <div class="wrap">
 <nav><a class="haz" href="index.html">🐢 Teknőcgrafika</a><a href="alakzatok.html">Alakzatok</a><a href="sormintak.html">Sorminták</a><a href="rekurzio.html">Rekurzió</a><a href="szamitasok.html">Számítások</a><a href="veletlen.html" aria-current="page">Véletlen</a></nav>
-<header><h1>Teknőcös véletlen</h1><p class="lead"><b>Lecke: csináljunk teknősversenyt!</b> Lépésről lépésre felépítjük a programot. Közben két új dolgot tanulsz: a <b>véletlen számokat</b> és a <b>listákat</b>. A lecke végén gyakorló feladatok várnak.</p></header>
-<section class="puska" aria-label="Parancsok"><h3>Emlékeztető</h3><ul><li>import random <span>a program elejére</span></li><li>random.randint(1, 6) <span>egész szám 1-től 6-ig</span></li><li>random.choice(lista) <span>egy elem a listából</span></li><li>random.random() &lt; 0.1 <span>10 % esély</span></li><li>szinek = ["red", "blue"] <span>lista</span></li><li>szinek[0] <span>az első elem</span></li><li>len(szinek) <span>hány elem van</span></li><li>szinek.append("green") <span>új elem a végére</span></li><li>v = t.Turtle() <span>új teknős</span></li><li>v.shape("turtle") <span>teknős alak</span></li><li>t.bgcolor("navy") <span>háttér</span></li></ul></section>
+<header><h1>Teknőcös véletlen</h1><p class="lead"><b>Lecke: csináljunk teknősversenyt!</b> Lépésről lépésre felépítjük a programot. Közben három új dolgot tanulsz: a <b>véletlen számokat</b>, a <b>listákat</b> és a <b>while ciklust</b>. A lecke végén gyakorló feladatok várnak.</p></header>
+<section class="puska" aria-label="Parancsok"><h3>Emlékeztető</h3><ul><li>import random <span>a program elejére</span></li><li>random.randint(1, 6) <span>egész szám 1-től 6-ig</span></li><li>random.choice(lista) <span>egy elem a listából</span></li><li>random.random() &lt; 0.1 <span>10 % esély</span></li><li>szinek = ["red", "blue"] <span>lista</span></li><li>szinek[0] <span>az első elem</span></li><li>len(szinek) <span>hány elem van</span></li><li>szinek.append("green") <span>új elem a végére</span></li><li>while dobas != 6: <span>amíg igaz, ismétel</span></li><li>!= <span>nem egyenlő</span></li><li>v = t.Turtle() <span>új teknős</span></li><li>v.shape("turtle") <span>teknős alak</span></li><li>t.bgcolor("navy") <span>háttér</span></li></ul></section>
 <main>
 <div class="lecke">
 <section class="lepes" id="l1">
@@ -277,9 +278,31 @@ for i in range(4):
 </section>
 <section class="lepes" id="l7">
 <div class="szoveg">
-<div class="fej"><span class="szam">7.</span><h2>Amíg nincs győztes</h2></div>
-<p>Nem tudjuk előre, hány kör kell. Ezért <code>while</code> ciklust használunk: addig ismétel, amíg a feltétel igaz.</p>
-<p>A <code>gyoztes</code> változóba írjuk a győztes sorszámát. A <code>-1</code> azt jelenti, hogy még senki nem nyert. Ilyen sorszámú versenyző nincs, ezért jó jel.</p>
+<div class="fej"><span class="szam">7.</span><h2>Új ciklus: a while</h2></div>
+<p>Hány kör kell, amíg valaki célba ér? Ezt <b>nem tudjuk előre</b>. Néha 40 kör, néha 50. A <code>for i in range(…)</code> ciklusnak viszont meg kell mondani, hányszor fusson.</p>
+<p>Erre való a <code>while</code> ciklus. Magyarul: „amíg”. Addig ismétel, <b>amíg a feltétele igaz</b>. Egy példa, ami addig dob, amíg hatost nem kap:</p>
+<pre>import random
+
+dobas = 0
+while dobas != 6:          <span class="m"># amíg a dobás NEM hatos</span>
+    dobas = random.randint(1, 6)
+    print(dobas)
+print("Végre egy hatos!")</pre>
+<p>A <code>!=</code> jelentése: <b>nem egyenlő</b>. Az <code>==</code> ellentéte.</p>
+<p>Miért kell a <code>dobas = 0</code> az elején? Mert a <code>while</code> már az első kör előtt megnézi a feltételt, és ehhez kell valami kezdőérték. A 0 jó, mert az biztosan nem hatos, így legalább egyszer dobunk.</p>
+<p class="figyelj"><b>Vigyázz!</b> A ciklus belsejében változnia kell valaminek, ami a feltételt egyszer hamissá teszi. Ha kihagyod a <code>dobas = …</code> sort, a program sosem áll meg: ez a <b>végtelen ciklus</b>. Ilyenkor zárd be az ablakot, vagy nyomj Ctrl+C-t.</p>
+</div>
+<div class="oldalt"><div class="kimenet"><h3>Hogyan működik?</h3><ol class="lista"><li>Megnézi a feltételt: <code>dobas != 6</code>?</li><li>Ha <b>igaz</b>, lefut a ciklus belseje, aztán vissza az 1. ponthoz.</li><li>Ha <b>hamis</b>, kilép, és a ciklus utáni sorral folytatja.</li></ol><h3>Egy lehetséges kimenet</h3><pre>3
+5
+1
+6
+Végre egy hatos!</pre><h3>for vagy while?</h3><p><b>for</b>: ha tudod, hányszor kell (pl. 4 versenyző).<br><b>while</b>: ha csak azt tudod, meddig kell (pl. amíg nincs győztes).</p></div></div>
+</section>
+<section class="lepes" id="l8">
+<div class="szoveg">
+<div class="fej"><span class="szam">8.</span><h2>Amíg nincs győztes</h2></div>
+<p>Most a versenyt tesszük <code>while</code> ciklusba. Egy kör a 6. lépés <code>for</code> ciklusa: mindenki lép egyet. A <code>while</code> ezt a kört ismétli, amíg nincs győztes.</p>
+<p>A <code>gyoztes</code> változóba írjuk a győztes sorszámát. A <code>-1</code> azt jelenti, hogy még senki nem nyert. Ilyen sorszámú versenyző nincs, ezért jó jel. Ez ugyanaz az ötlet, mint a <code>dobas = 0</code>: egy kezdőérték, ami miatt a ciklus elindul.</p>
 <pre>gyoztes = -1                    <span class="m"># -1 = még nincs győztes</span>
 while gyoztes == -1:
     for i in range(4):
@@ -291,7 +314,7 @@ t.penup(); t.goto(0, -170)
 t.pencolor(szinek[gyoztes])
 t.write("Győzött: " + nevek[gyoztes] + "!",
         align="center", font=("Arial", 20, "bold"))</pre>
-<p>Az <code>xcor()</code> megmondja, hol jár a teknős vízszintesen. Aki eléri a célvonalat, az a győztes.</p>
+<p>Az <code>xcor()</code> megmondja, hol jár a teknős vízszintesen. Aki eléri a célvonalat, annak a sorszáma bekerül a <code>gyoztes</code> változóba. Ettől a feltétel hamis lesz, és a <code>while</code> leáll.</p>
 <p>A <code>gyoztes == -1</code> feltétel azért kell, hogy csak az <b>első</b> célba érő legyen a győztes. Aki ugyanabban a körben később ér be, az már ne írja felül.</p>
 </div>
 <div class="oldalt"><figure><div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-242.5 -134.0 485.0 316.0" role="img">
@@ -310,9 +333,9 @@ t.write("Győzött: " + nevek[gyoztes] + "!",
 <polygon points="162.0,90.0 160.0,88.0 156.0,89.0 153.0,86.0 155.0,83.0 154.0,81.0 151.0,84.0 147.0,83.0 143.0,85.0 140.0,82.0 138.0,84.0 141.0,86.0 139.0,90.0 141.0,94.0 138.0,96.0 140.0,98.0 143.0,95.0 147.0,97.0 151.0,96.0 154.0,99.0 155.0,97.0 153.0,94.0 156.0,91.0 160.0,92.0" fill="orange" stroke="orange" stroke-width="1"/>
 </svg></div><figcaption>Vége! Minden futtatásnál más nyerhet.</figcaption></figure></div>
 </section>
-<section class="lepes egy" id="l8">
+<section class="lepes egy" id="l9">
 <div class="szoveg">
-<div class="fej"><span class="szam">8.</span><h2>A teljes program</h2></div>
+<div class="fej"><span class="szam">9.</span><h2>A teljes program</h2></div>
 <p>Itt van az egész egyben. Futtasd le többször, és figyeld, ki nyer! Ha szeretnéd, előtte tippelj a padtársaddal.</p>
 <details class="teljes"><summary>Mutasd a teljes programot</summary><pre>import turtle as t
 import random

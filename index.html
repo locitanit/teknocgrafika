@@ -32,7 +32,6 @@ h1{font:800 clamp(2rem,5vw,3.2rem)/1.05 var(--display);margin:0;text-wrap:balanc
 .lead{margin:0;max-width:62ch;color:var(--halvany);font-size:1.1rem}
 .lead b{color:var(--tinta)}
 code{font:500 .9em var(--mono)}
-code,pre{font-variant-ligatures:none}
 .puska{background:var(--lap);border:1px solid var(--vonal);border-radius:10px;padding:14px 18px;margin-bottom:28px;overflow-x:auto}
 .puska h3{margin:0 0 8px;font:600 .8rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--halvany)}
 .puska ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font:500 .88rem var(--mono)}
@@ -78,6 +77,8 @@ ul.lista{margin:0;padding-left:20px;display:grid;gap:6px}
 .koord .t{stroke:var(--halvany)}
 .koord .r{stroke:var(--vonal)}
 .koord .h{fill:var(--zold)}
+/* a kódban minden jel úgy látsszon, ahogy begépeljük (ne legyen == -> ═) */
+code,pre,pre *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 </style>
 </head>
 <body>
@@ -363,7 +364,7 @@ ul.lista{margin:0;padding-left:20px;display:grid;gap:6px}
 <polygon points="217.0,30.0 215.0,28.0 211.0,29.0 208.0,26.0 210.0,23.0 209.0,21.0 206.0,24.0 202.0,23.0 198.0,25.0 195.0,22.0 193.0,24.0 196.0,26.0 194.0,30.0 196.0,34.0 193.0,36.0 195.0,38.0 198.0,35.0 202.0,37.0 206.0,36.0 209.0,39.0 210.0,37.0 208.0,34.0 211.0,31.0 215.0,32.0" fill="green" stroke="green" stroke-width="1"/>
 <polygon points="162.0,90.0 160.0,88.0 156.0,89.0 153.0,86.0 155.0,83.0 154.0,81.0 151.0,84.0 147.0,83.0 143.0,85.0 140.0,82.0 138.0,84.0 141.0,86.0 139.0,90.0 141.0,94.0 138.0,96.0 140.0,98.0 143.0,95.0 147.0,97.0 151.0,96.0 154.0,99.0 155.0,97.0 153.0,94.0 156.0,91.0 160.0,92.0" fill="orange" stroke="orange" stroke-width="1"/>
 </svg></div>
-  <p>Lecke: teknősverseny lépésről lépésre. Közben megismered a véletlen számokat és a listákat. Utána gyakorló feladatok: a verseny továbbfejlesztése és generatív művészet.</p>
+  <p>Lecke: teknősverseny lépésről lépésre. Közben megismered a véletlen számokat, a listákat és a while ciklust. Utána gyakorló feladatok: a verseny továbbfejlesztése és generatív művészet.</p>
   <span class="tovabb">Megnyitom →</span>
 </a>
 </section>
