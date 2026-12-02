@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teknőcös véletlen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --papir:#f3f6f4; --racs:#dbe5df; --lap:#ffffff; --tinta:#1c2a33; --halvany:#5b6b73;
+  --kek:#1f5fa8; --zold:#2f8a4e; --narancs:#c9701a; --piros:#b83a3a; --vonal:#d4ddd8; --kodhatter:#eef3f0;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --papir:#141b1f; --racs:#1e282d; --lap:#1b2429; --tinta:#e6ecef; --halvany:#9aabb3;
+  --kek:#7fb0ea; --zold:#6cc68d; --narancs:#eaa25a; --piros:#ec8a8a; --vonal:#2c393f; --kodhatter:#111719; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --papir:#141b1f; --racs:#1e282d; --lap:#1b2429; --tinta:#e6ecef; --halvany:#9aabb3;
+  --kek:#7fb0ea; --zold:#6cc68d; --narancs:#eaa25a; --piros:#ec8a8a; --vonal:#2c393f; --kodhatter:#111719; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papir);color:var(--tinta);font:17px/1.5 var(--body);
+  background-image:linear-gradient(var(--racs) 1px,transparent 1px),linear-gradient(90deg,var(--racs) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:20px;padding-block:20px 56px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-bottom:22px;font-weight:600}
+nav a{color:var(--kek);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:var(--kek)}
+nav a[aria-current]{color:var(--tinta);border-bottom-color:var(--tinta)}
+nav .haz{font:800 1.05rem var(--display);color:var(--tinta);margin-right:8px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--kek);outline-offset:2px}
+header{display:grid;gap:10px;margin-bottom:24px}
+h1{font:800 clamp(2rem,5vw,3.2rem)/1.05 var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+.lead{margin:0;max-width:62ch;color:var(--halvany);font-size:1.1rem}
+.lead b{color:var(--tinta)}
+code{font:500 .9em var(--mono)}
+.puska{background:var(--lap);border:1px solid var(--vonal);border-radius:10px;padding:14px 18px;margin-bottom:28px;overflow-x:auto}
+.puska h3{margin:0 0 8px;font:600 .8rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--halvany)}
+.puska ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font:500 .88rem var(--mono)}
+.puska li span{color:var(--halvany);font-family:var(--body);font-size:.85rem}
+.racs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.kartya{background:var(--lap);border:1px solid var(--vonal);border-radius:10px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.fej{display:flex;align-items:baseline;gap:8px}
+.szam{font:800 1.5rem var(--display);color:var(--kek);font-variant-numeric:tabular-nums}
+h2{font:600 1.2rem/1.2 var(--display);margin:0;flex:1}
+.szint{font-size:.95rem;letter-spacing:1px;white-space:nowrap}
+.sz1{color:var(--zold)} .sz2{color:var(--narancs)} .sz3{color:var(--piros)}
+.vaszon{background:#fff;border:1px solid var(--vonal);border-radius:6px;aspect-ratio:4/3;display:grid;place-items:center;padding:10px;max-width:100%}
+.kep{width:100%;height:100%;display:block}
+.kartya p{margin:0}
+details{border-top:1px dashed var(--vonal);padding-top:8px;margin-top:auto}
+summary{cursor:pointer;font-weight:600;color:var(--kek)}
+details p{margin-top:6px;color:var(--halvany)}
+footer{margin-top:28px;color:var(--halvany);font-size:.95rem}
+/* főoldal */
+.ket{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-bottom:18px}
+.doboz{background:var(--lap);border:1px solid var(--vonal);border-radius:10px;padding:16px 18px;min-width:0}
+.doboz h2{margin-bottom:10px}
+.doboz p{margin:0 0 10px}
+.doboz p:last-child{margin-bottom:0}
+pre{margin:0;background:var(--kodhatter);border-radius:8px;padding:12px 14px;overflow-x:auto;font:500 .88rem/1.55 var(--mono)}
+pre .m{color:var(--halvany)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td{padding:5px 8px;border-top:1px solid var(--vonal);vertical-align:top}
+td:first-child{font:500 .86rem var(--mono);white-space:nowrap;width:1%;padding-right:24px}
+tr:first-child td{border-top:0}
+.tabla{overflow-x:auto}
+.cso{font:600 .78rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--halvany);padding-top:12px}
+ul.lista{margin:0;padding-left:20px;display:grid;gap:6px}
+.oldalak{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:6px 0 26px}
+.oldal{background:var(--lap);border:1px solid var(--vonal);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none;min-width:0;transition:border-color .15s}
+.oldal:hover{border-color:var(--kek)}
+.oldal h2{color:var(--kek)}
+.oldal p{margin:0;color:var(--halvany)}
+.oldal .tovabb{font-weight:600;color:var(--kek);margin-top:auto}
+.koord{display:grid;place-items:center}
+.koord svg{width:100%;max-width:300px;height:auto}
+.koord text{fill:var(--tinta);font:13px var(--body)}
+.koord .t{stroke:var(--halvany)}
+.koord .r{stroke:var(--vonal)}
+.koord .h{fill:var(--zold)}
+.sorozat{margin:36px 0 14px;display:grid;gap:6px}
+.sorozat h2{font:800 clamp(1.5rem,3.5vw,2rem)/1.1 var(--display);flex:none}
+.sorozat p{margin:0;max-width:70ch;color:var(--halvany)}
+.vaszon .kep{border-radius:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="haz" href="index.html">🐢 Teknőcgrafika</a><a href="alakzatok.html">Alakzatok</a><a href="sormintak.html">Sorminták</a><a href="rekurzio.html">Rekurzió</a><a href="szamitasok.html">Számítások</a><a href="veletlen.html" aria-current="page">Véletlen</a></nav>
+<header><h1>Teknőcös véletlen</h1><p class="lead"><b>Most a gép dob helyetted!</b> A <code>random</code> modullal minden futtatás más lesz: más teknős nyer, más kép születik. Két feladatsor van: egy teknősverseny és egy képzőművészeti rész. A csillagok a nehézséget mutatják. A képek csak egy lehetséges eredményt mutatnak: a tiéd más lesz, és ez így van jól!</p></header>
+<section class="puska" aria-label="Parancsok"><h3>Emlékeztető</h3><ul><li>import random <span>a program elejére</span></li><li>random.randint(1, 6) <span>egész szám 1-től 6-ig</span></li><li>random.choice(["piros", "kék"]) <span>egy elem a listából</span></li><li>random.random() <span>tört szám 0 és 1 között</span></li><li>random.random() &lt; 0.1 <span>10 % esély</span></li><li>t.pencolor(r, g, b) <span>szín 3 számból (0–1)</span></li><li>v = t.Turtle() <span>új teknős</span></li><li>v.shape("turtle") <span>teknős alak</span></li><li>tipp = input("Ki nyer? ") <span>beolvasás</span></li><li>i in lista <span>benne van-e</span></li><li>t.bgcolor("navy") <span>háttér</span></li></ul></section>
+<section class="sorozat" id="verseny"><h2>🏁 Teknősverseny</h2><p>A 3. feladattól egymásra épülnek: mindig az előző programodat bővíted. Mentsd el külön fájlba mindegyiket, hogy meglegyen a régi is!</p></section>
+<main class="racs">
+<article class="kartya" id="f1">
+  <div class="fej"><span class="szam">1.</span><h2>Dobókocka</h2><span class="szint sz1" title="Bemelegítő">★☆☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-163.5 -93.5 327.0 155.5" role="img">
+<rect x="-163.5" y="-93.5" width="327.0" height="155.5" fill="white"/>
+<polygon points="-150.0,-0.0 -70.0,-0.0 -70.0,-80.0 -150.0,-80.0 -150.0,-0.0" fill="white"/>
+<polyline points="-150.0,-0.0 -70.0,-0.0 -70.0,-80.0 -150.0,-80.0 -150.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-130.0" cy="-60.0" r="7.0" fill="black"/>
+<circle cx="-90.0" cy="-20.0" r="7.0" fill="black"/>
+<polygon points="-40.0,-0.0 40.0,-0.0 40.0,-80.0 -40.0,-80.0 -40.0,-0.0" fill="white"/>
+<polyline points="-40.0,-0.0 40.0,-0.0 40.0,-80.0 -40.0,-80.0 -40.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0.0" cy="-40.0" r="7.0" fill="black"/>
+<circle cx="-20.0" cy="-60.0" r="7.0" fill="black"/>
+<circle cx="20.0" cy="-20.0" r="7.0" fill="black"/>
+<circle cx="20.0" cy="-60.0" r="7.0" fill="black"/>
+<circle cx="-20.0" cy="-20.0" r="7.0" fill="black"/>
+<polygon points="70.0,-0.0 150.0,-0.0 150.0,-80.0 70.0,-80.0 70.0,-0.0" fill="white"/>
+<polyline points="70.0,-0.0 150.0,-0.0 150.0,-80.0 70.0,-80.0 70.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="110.0" cy="-40.0" r="7.0" fill="black"/>
+<circle cx="90.0" cy="-60.0" r="7.0" fill="black"/>
+<circle cx="130.0" cy="-20.0" r="7.0" fill="black"/>
+<circle cx="130.0" cy="-60.0" r="7.0" fill="black"/>
+<circle cx="90.0" cy="-20.0" r="7.0" fill="black"/>
+<text x="0.0" y="44.7" font-family="Arial, sans-serif" font-size="23.9" font-weight="bold" text-anchor="middle" fill="black">Összesen: 12</text>
+</svg></div>
+  <p>Írj <code>kocka(x, y)</code> függvényt! Dobjon egyet 1 és 6 között, rajzolja meg a kockát a pöttyökkel, és adja vissza (<code>return</code>) a dobott számot. Dobj 3 kockával, és írd ki az összeget!</p>
+  <details><summary>Tipp</summary><p>dobas = random.randint(1, 6). Nem kell 6 külön eset! Középső pötty: ha páratlan (dobas % 2 == 1). Két átlós sarok: ha dobas &gt;= 2. A másik két sarok: ha dobas &gt;= 4. A két középső oldalt: ha dobas == 6.</p></details>
+</article>
+<article class="kartya" id="f2">
+  <div class="fej"><span class="szam">2.</span><h2>A pálya</h2><span class="szint sz1" title="Bemelegítő">★☆☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-242.5 -156.0 495.0 289.5" role="img">
+<rect x="-242.5" y="-156.0" width="495.0" height="289.5" fill="white"/>
+<polyline points="-230.0,-120.0 240.0,-120.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,-60.0 240.0,-60.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,-0.0 240.0,-0.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,60.0 240.0,60.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,120.0 240.0,120.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,-120.0 -200.0,120.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,120.0 210.0,120.0 210.0,110.0 200.0,110.0 200.0,120.0" fill="black"/>
+<polyline points="200.0,120.0 210.0,120.0 210.0,110.0 200.0,110.0 200.0,120.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,110.0 220.0,110.0 220.0,100.0 210.0,100.0 210.0,110.0" fill="black"/>
+<polyline points="210.0,110.0 220.0,110.0 220.0,100.0 210.0,100.0 210.0,110.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,100.0 210.0,100.0 210.0,90.0 200.0,90.0 200.0,100.0" fill="black"/>
+<polyline points="200.0,100.0 210.0,100.0 210.0,90.0 200.0,90.0 200.0,100.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,90.0 220.0,90.0 220.0,80.0 210.0,80.0 210.0,90.0" fill="black"/>
+<polyline points="210.0,90.0 220.0,90.0 220.0,80.0 210.0,80.0 210.0,90.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,80.0 210.0,80.0 210.0,70.0 200.0,70.0 200.0,80.0" fill="black"/>
+<polyline points="200.0,80.0 210.0,80.0 210.0,70.0 200.0,70.0 200.0,80.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,70.0 220.0,70.0 220.0,60.0 210.0,60.0 210.0,70.0" fill="black"/>
+<polyline points="210.0,70.0 220.0,70.0 220.0,60.0 210.0,60.0 210.0,70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,60.0 210.0,60.0 210.0,50.0 200.0,50.0 200.0,60.0" fill="black"/>
+<polyline points="200.0,60.0 210.0,60.0 210.0,50.0 200.0,50.0 200.0,60.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,50.0 220.0,50.0 220.0,40.0 210.0,40.0 210.0,50.0" fill="black"/>
+<polyline points="210.0,50.0 220.0,50.0 220.0,40.0 210.0,40.0 210.0,50.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,40.0 210.0,40.0 210.0,30.0 200.0,30.0 200.0,40.0" fill="black"/>
+<polyline points="200.0,40.0 210.0,40.0 210.0,30.0 200.0,30.0 200.0,40.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,30.0 220.0,30.0 220.0,20.0 210.0,20.0 210.0,30.0" fill="black"/>
+<polyline points="210.0,30.0 220.0,30.0 220.0,20.0 210.0,20.0 210.0,30.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,20.0 210.0,20.0 210.0,10.0 200.0,10.0 200.0,20.0" fill="black"/>
+<polyline points="200.0,20.0 210.0,20.0 210.0,10.0 200.0,10.0 200.0,20.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,10.0 220.0,10.0 220.0,-0.0 210.0,-0.0 210.0,10.0" fill="black"/>
+<polyline points="210.0,10.0 220.0,10.0 220.0,-0.0 210.0,-0.0 210.0,10.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-0.0 210.0,-0.0 210.0,-10.0 200.0,-10.0 200.0,-0.0" fill="black"/>
+<polyline points="200.0,-0.0 210.0,-0.0 210.0,-10.0 200.0,-10.0 200.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-10.0 220.0,-10.0 220.0,-20.0 210.0,-20.0 210.0,-10.0" fill="black"/>
+<polyline points="210.0,-10.0 220.0,-10.0 220.0,-20.0 210.0,-20.0 210.0,-10.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-20.0 210.0,-20.0 210.0,-30.0 200.0,-30.0 200.0,-20.0" fill="black"/>
+<polyline points="200.0,-20.0 210.0,-20.0 210.0,-30.0 200.0,-30.0 200.0,-20.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-30.0 220.0,-30.0 220.0,-40.0 210.0,-40.0 210.0,-30.0" fill="black"/>
+<polyline points="210.0,-30.0 220.0,-30.0 220.0,-40.0 210.0,-40.0 210.0,-30.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-40.0 210.0,-40.0 210.0,-50.0 200.0,-50.0 200.0,-40.0" fill="black"/>
+<polyline points="200.0,-40.0 210.0,-40.0 210.0,-50.0 200.0,-50.0 200.0,-40.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-50.0 220.0,-50.0 220.0,-60.0 210.0,-60.0 210.0,-50.0" fill="black"/>
+<polyline points="210.0,-50.0 220.0,-50.0 220.0,-60.0 210.0,-60.0 210.0,-50.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-60.0 210.0,-60.0 210.0,-70.0 200.0,-70.0 200.0,-60.0" fill="black"/>
+<polyline points="200.0,-60.0 210.0,-60.0 210.0,-70.0 200.0,-70.0 200.0,-60.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-70.0 220.0,-70.0 220.0,-80.0 210.0,-80.0 210.0,-70.0" fill="black"/>
+<polyline points="210.0,-70.0 220.0,-70.0 220.0,-80.0 210.0,-80.0 210.0,-70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-80.0 210.0,-80.0 210.0,-90.0 200.0,-90.0 200.0,-80.0" fill="black"/>
+<polyline points="200.0,-80.0 210.0,-80.0 210.0,-90.0 200.0,-90.0 200.0,-80.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-90.0 220.0,-90.0 220.0,-100.0 210.0,-100.0 210.0,-90.0" fill="black"/>
+<polyline points="210.0,-90.0 220.0,-90.0 220.0,-100.0 210.0,-100.0 210.0,-90.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-100.0 210.0,-100.0 210.0,-110.0 200.0,-110.0 200.0,-100.0" fill="black"/>
+<polyline points="200.0,-100.0 210.0,-100.0 210.0,-110.0 200.0,-110.0 200.0,-100.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-110.0 220.0,-110.0 220.0,-120.0 210.0,-120.0 210.0,-110.0" fill="black"/>
+<polyline points="210.0,-110.0 220.0,-110.0 220.0,-120.0 210.0,-120.0 210.0,-110.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-200.0" y="-131.5" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" text-anchor="middle" fill="black">RAJT</text>
+<text x="210.0" y="-131.5" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" text-anchor="middle" fill="black">CÉL</text>
+</svg></div>
+  <p>Rajzold meg a versenypályát: 4 sáv (mindegyik 60 széles), bal oldalt rajtvonal, jobb oldalt kockás célvonal, fölöttük a RAJT és CÉL felirat. A rajt x = −200-nál, a cél x = 200-nál legyen. Ezt a kódot használod a következő feladatokban is!</p>
+  <details><summary>Tipp</summary><p>Sakktábla-minta: két egymásba ágyazott ciklus (sor és oszlop), és csak ott rajzolj fekete kockát, ahol (sor + oszlop) % 2 == 0.</p></details>
+</article>
+<article class="kartya" id="f3">
+  <div class="fej"><span class="szam">3.</span><h2>Az első verseny</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-242.5 -133.5 495.0 315.5" role="img">
+<rect x="-242.5" y="-133.5" width="495.0" height="315.5" fill="white"/>
+<polyline points="-230.0,-120.0 240.0,-120.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,-60.0 240.0,-60.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,-0.0 240.0,-0.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,60.0 240.0,60.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,120.0 240.0,120.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,-120.0 -200.0,120.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,120.0 210.0,120.0 210.0,110.0 200.0,110.0 200.0,120.0" fill="black"/>
+<polyline points="200.0,120.0 210.0,120.0 210.0,110.0 200.0,110.0 200.0,120.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,110.0 220.0,110.0 220.0,100.0 210.0,100.0 210.0,110.0" fill="black"/>
+<polyline points="210.0,110.0 220.0,110.0 220.0,100.0 210.0,100.0 210.0,110.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,100.0 210.0,100.0 210.0,90.0 200.0,90.0 200.0,100.0" fill="black"/>
+<polyline points="200.0,100.0 210.0,100.0 210.0,90.0 200.0,90.0 200.0,100.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,90.0 220.0,90.0 220.0,80.0 210.0,80.0 210.0,90.0" fill="black"/>
+<polyline points="210.0,90.0 220.0,90.0 220.0,80.0 210.0,80.0 210.0,90.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,80.0 210.0,80.0 210.0,70.0 200.0,70.0 200.0,80.0" fill="black"/>
+<polyline points="200.0,80.0 210.0,80.0 210.0,70.0 200.0,70.0 200.0,80.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,70.0 220.0,70.0 220.0,60.0 210.0,60.0 210.0,70.0" fill="black"/>
+<polyline points="210.0,70.0 220.0,70.0 220.0,60.0 210.0,60.0 210.0,70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,60.0 210.0,60.0 210.0,50.0 200.0,50.0 200.0,60.0" fill="black"/>
+<polyline points="200.0,60.0 210.0,60.0 210.0,50.0 200.0,50.0 200.0,60.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,50.0 220.0,50.0 220.0,40.0 210.0,40.0 210.0,50.0" fill="black"/>
+<polyline points="210.0,50.0 220.0,50.0 220.0,40.0 210.0,40.0 210.0,50.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,40.0 210.0,40.0 210.0,30.0 200.0,30.0 200.0,40.0" fill="black"/>
+<polyline points="200.0,40.0 210.0,40.0 210.0,30.0 200.0,30.0 200.0,40.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,30.0 220.0,30.0 220.0,20.0 210.0,20.0 210.0,30.0" fill="black"/>
+<polyline points="210.0,30.0 220.0,30.0 220.0,20.0 210.0,20.0 210.0,30.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,20.0 210.0,20.0 210.0,10.0 200.0,10.0 200.0,20.0" fill="black"/>
+<polyline points="200.0,20.0 210.0,20.0 210.0,10.0 200.0,10.0 200.0,20.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,10.0 220.0,10.0 220.0,-0.0 210.0,-0.0 210.0,10.0" fill="black"/>
+<polyline points="210.0,10.0 220.0,10.0 220.0,-0.0 210.0,-0.0 210.0,10.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-0.0 210.0,-0.0 210.0,-10.0 200.0,-10.0 200.0,-0.0" fill="black"/>
+<polyline points="200.0,-0.0 210.0,-0.0 210.0,-10.0 200.0,-10.0 200.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-10.0 220.0,-10.0 220.0,-20.0 210.0,-20.0 210.0,-10.0" fill="black"/>
+<polyline points="210.0,-10.0 220.0,-10.0 220.0,-20.0 210.0,-20.0 210.0,-10.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-20.0 210.0,-20.0 210.0,-30.0 200.0,-30.0 200.0,-20.0" fill="black"/>
+<polyline points="200.0,-20.0 210.0,-20.0 210.0,-30.0 200.0,-30.0 200.0,-20.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-30.0 220.0,-30.0 220.0,-40.0 210.0,-40.0 210.0,-30.0" fill="black"/>
+<polyline points="210.0,-30.0 220.0,-30.0 220.0,-40.0 210.0,-40.0 210.0,-30.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-40.0 210.0,-40.0 210.0,-50.0 200.0,-50.0 200.0,-40.0" fill="black"/>
+<polyline points="200.0,-40.0 210.0,-40.0 210.0,-50.0 200.0,-50.0 200.0,-40.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-50.0 220.0,-50.0 220.0,-60.0 210.0,-60.0 210.0,-50.0" fill="black"/>
+<polyline points="210.0,-50.0 220.0,-50.0 220.0,-60.0 210.0,-60.0 210.0,-50.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-60.0 210.0,-60.0 210.0,-70.0 200.0,-70.0 200.0,-60.0" fill="black"/>
+<polyline points="200.0,-60.0 210.0,-60.0 210.0,-70.0 200.0,-70.0 200.0,-60.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-70.0 220.0,-70.0 220.0,-80.0 210.0,-80.0 210.0,-70.0" fill="black"/>
+<polyline points="210.0,-70.0 220.0,-70.0 220.0,-80.0 210.0,-80.0 210.0,-70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-80.0 210.0,-80.0 210.0,-90.0 200.0,-90.0 200.0,-80.0" fill="black"/>
+<polyline points="200.0,-80.0 210.0,-80.0 210.0,-90.0 200.0,-90.0 200.0,-80.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-90.0 220.0,-90.0 220.0,-100.0 210.0,-100.0 210.0,-90.0" fill="black"/>
+<polyline points="210.0,-90.0 220.0,-90.0 220.0,-100.0 210.0,-100.0 210.0,-90.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-100.0 210.0,-100.0 210.0,-110.0 200.0,-110.0 200.0,-100.0" fill="black"/>
+<polyline points="200.0,-100.0 210.0,-100.0 210.0,-110.0 200.0,-110.0 200.0,-100.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-110.0 220.0,-110.0 220.0,-120.0 210.0,-120.0 210.0,-110.0" fill="black"/>
+<polyline points="210.0,-110.0 220.0,-110.0 220.0,-120.0 210.0,-120.0 210.0,-110.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="0.0" y="164.1" font-family="Arial, sans-serif" font-size="26.6" font-weight="bold" text-anchor="middle" fill="green">Győzött: zöld!</text>
+<polygon points="188.0,-90.0 186.0,-92.0 182.0,-91.0 179.0,-94.0 181.0,-97.0 180.0,-99.0 177.0,-96.0 173.0,-97.0 169.0,-95.0 166.0,-98.0 164.0,-96.0 167.0,-94.0 165.0,-90.0 167.0,-86.0 164.0,-84.0 166.0,-82.0 169.0,-85.0 173.0,-83.0 177.0,-84.0 180.0,-81.0 181.0,-83.0 179.0,-86.0 182.0,-89.0 186.0,-88.0" fill="red" stroke="red" stroke-width="1"/>
+<polygon points="164.0,-30.0 162.0,-32.0 158.0,-31.0 155.0,-34.0 157.0,-37.0 156.0,-39.0 153.0,-36.0 149.0,-37.0 145.0,-35.0 142.0,-38.0 140.0,-36.0 143.0,-34.0 141.0,-30.0 143.0,-26.0 140.0,-24.0 142.0,-22.0 145.0,-25.0 149.0,-23.0 153.0,-24.0 156.0,-21.0 157.0,-23.0 155.0,-26.0 158.0,-29.0 162.0,-28.0" fill="blue" stroke="blue" stroke-width="1"/>
+<polygon points="217.0,30.0 215.0,28.0 211.0,29.0 208.0,26.0 210.0,23.0 209.0,21.0 206.0,24.0 202.0,23.0 198.0,25.0 195.0,22.0 193.0,24.0 196.0,26.0 194.0,30.0 196.0,34.0 193.0,36.0 195.0,38.0 198.0,35.0 202.0,37.0 206.0,36.0 209.0,39.0 210.0,37.0 208.0,34.0 211.0,31.0 215.0,32.0" fill="green" stroke="green" stroke-width="1"/>
+<polygon points="162.0,90.0 160.0,88.0 156.0,89.0 153.0,86.0 155.0,83.0 154.0,81.0 151.0,84.0 147.0,83.0 143.0,85.0 140.0,82.0 138.0,84.0 141.0,86.0 139.0,90.0 141.0,94.0 138.0,96.0 140.0,98.0 143.0,95.0 147.0,97.0 151.0,96.0 154.0,99.0 155.0,97.0 153.0,94.0 156.0,91.0 160.0,92.0" fill="orange" stroke="orange" stroke-width="1"/>
+</svg></div>
+  <p>Állíts a rajtra 4 teknőst (piros, kék, zöld, narancs), mindegyiket a saját sávja közepére! Körönként mindenki lépjen előre 1 és 10 közötti véletlen nagyot. Aki elsőként átér a célon, nyer: írd ki, ki győzött!</p>
+  <details><summary>Tipp</summary><p>Új teknős: v = t.Turtle(), alakja: v.shape(&quot;turtle&quot;). Tedd őket egy listába (versenyzok.append(v)). A verseny: while gyoztes == -1: és benne for i in range(4):. Ki ért át? versenyzok[i].xcor() &gt;= 200.</p></details>
+</article>
+<article class="kartya" id="f4">
+  <div class="fej"><span class="szam">4.</span><h2>Fogadás</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-242.5 -170.6 495.0 352.6" role="img">
+<rect x="-242.5" y="-170.6" width="495.0" height="352.6" fill="white"/>
+<polyline points="-230.0,-120.0 240.0,-120.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,-60.0 240.0,-60.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,-0.0 240.0,-0.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,60.0 240.0,60.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,120.0 240.0,120.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,-120.0 -200.0,120.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,120.0 210.0,120.0 210.0,110.0 200.0,110.0 200.0,120.0" fill="black"/>
+<polyline points="200.0,120.0 210.0,120.0 210.0,110.0 200.0,110.0 200.0,120.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,110.0 220.0,110.0 220.0,100.0 210.0,100.0 210.0,110.0" fill="black"/>
+<polyline points="210.0,110.0 220.0,110.0 220.0,100.0 210.0,100.0 210.0,110.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,100.0 210.0,100.0 210.0,90.0 200.0,90.0 200.0,100.0" fill="black"/>
+<polyline points="200.0,100.0 210.0,100.0 210.0,90.0 200.0,90.0 200.0,100.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,90.0 220.0,90.0 220.0,80.0 210.0,80.0 210.0,90.0" fill="black"/>
+<polyline points="210.0,90.0 220.0,90.0 220.0,80.0 210.0,80.0 210.0,90.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,80.0 210.0,80.0 210.0,70.0 200.0,70.0 200.0,80.0" fill="black"/>
+<polyline points="200.0,80.0 210.0,80.0 210.0,70.0 200.0,70.0 200.0,80.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,70.0 220.0,70.0 220.0,60.0 210.0,60.0 210.0,70.0" fill="black"/>
+<polyline points="210.0,70.0 220.0,70.0 220.0,60.0 210.0,60.0 210.0,70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,60.0 210.0,60.0 210.0,50.0 200.0,50.0 200.0,60.0" fill="black"/>
+<polyline points="200.0,60.0 210.0,60.0 210.0,50.0 200.0,50.0 200.0,60.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,50.0 220.0,50.0 220.0,40.0 210.0,40.0 210.0,50.0" fill="black"/>
+<polyline points="210.0,50.0 220.0,50.0 220.0,40.0 210.0,40.0 210.0,50.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,40.0 210.0,40.0 210.0,30.0 200.0,30.0 200.0,40.0" fill="black"/>
+<polyline points="200.0,40.0 210.0,40.0 210.0,30.0 200.0,30.0 200.0,40.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,30.0 220.0,30.0 220.0,20.0 210.0,20.0 210.0,30.0" fill="black"/>
+<polyline points="210.0,30.0 220.0,30.0 220.0,20.0 210.0,20.0 210.0,30.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,20.0 210.0,20.0 210.0,10.0 200.0,10.0 200.0,20.0" fill="black"/>
+<polyline points="200.0,20.0 210.0,20.0 210.0,10.0 200.0,10.0 200.0,20.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,10.0 220.0,10.0 220.0,-0.0 210.0,-0.0 210.0,10.0" fill="black"/>
+<polyline points="210.0,10.0 220.0,10.0 220.0,-0.0 210.0,-0.0 210.0,10.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-0.0 210.0,-0.0 210.0,-10.0 200.0,-10.0 200.0,-0.0" fill="black"/>
+<polyline points="200.0,-0.0 210.0,-0.0 210.0,-10.0 200.0,-10.0 200.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-10.0 220.0,-10.0 220.0,-20.0 210.0,-20.0 210.0,-10.0" fill="black"/>
+<polyline points="210.0,-10.0 220.0,-10.0 220.0,-20.0 210.0,-20.0 210.0,-10.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-20.0 210.0,-20.0 210.0,-30.0 200.0,-30.0 200.0,-20.0" fill="black"/>
+<polyline points="200.0,-20.0 210.0,-20.0 210.0,-30.0 200.0,-30.0 200.0,-20.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-30.0 220.0,-30.0 220.0,-40.0 210.0,-40.0 210.0,-30.0" fill="black"/>
+<polyline points="210.0,-30.0 220.0,-30.0 220.0,-40.0 210.0,-40.0 210.0,-30.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-40.0 210.0,-40.0 210.0,-50.0 200.0,-50.0 200.0,-40.0" fill="black"/>
+<polyline points="200.0,-40.0 210.0,-40.0 210.0,-50.0 200.0,-50.0 200.0,-40.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-50.0 220.0,-50.0 220.0,-60.0 210.0,-60.0 210.0,-50.0" fill="black"/>
+<polyline points="210.0,-50.0 220.0,-50.0 220.0,-60.0 210.0,-60.0 210.0,-50.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-60.0 210.0,-60.0 210.0,-70.0 200.0,-70.0 200.0,-60.0" fill="black"/>
+<polyline points="200.0,-60.0 210.0,-60.0 210.0,-70.0 200.0,-70.0 200.0,-60.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-70.0 220.0,-70.0 220.0,-80.0 210.0,-80.0 210.0,-70.0" fill="black"/>
+<polyline points="210.0,-70.0 220.0,-70.0 220.0,-80.0 210.0,-80.0 210.0,-70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-80.0 210.0,-80.0 210.0,-90.0 200.0,-90.0 200.0,-80.0" fill="black"/>
+<polyline points="200.0,-80.0 210.0,-80.0 210.0,-90.0 200.0,-90.0 200.0,-80.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-90.0 220.0,-90.0 220.0,-100.0 210.0,-100.0 210.0,-90.0" fill="black"/>
+<polyline points="210.0,-90.0 220.0,-90.0 220.0,-100.0 210.0,-100.0 210.0,-90.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-100.0 210.0,-100.0 210.0,-110.0 200.0,-110.0 200.0,-100.0" fill="black"/>
+<polyline points="200.0,-100.0 210.0,-100.0 210.0,-110.0 200.0,-110.0 200.0,-100.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-110.0 220.0,-110.0 220.0,-120.0 210.0,-120.0 210.0,-110.0" fill="black"/>
+<polyline points="210.0,-110.0 220.0,-110.0 220.0,-120.0 210.0,-120.0 210.0,-110.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-230.0" y="-144.1" font-family="Arial, sans-serif" font-size="18.6" text-anchor="start" fill="black">Tipped: kék</text>
+<text x="0.0" y="164.7" font-family="Arial, sans-serif" font-size="23.9" font-weight="bold" text-anchor="middle" fill="green">Eltaláltad! Nyert a(z) kék.</text>
+<polygon points="127.0,-90.0 125.0,-92.0 121.0,-91.0 118.0,-94.0 120.0,-97.0 119.0,-99.0 116.0,-96.0 112.0,-97.0 108.0,-95.0 105.0,-98.0 103.0,-96.0 106.0,-94.0 104.0,-90.0 106.0,-86.0 103.0,-84.0 105.0,-82.0 108.0,-85.0 112.0,-83.0 116.0,-84.0 119.0,-81.0 120.0,-83.0 118.0,-86.0 121.0,-89.0 125.0,-88.0" fill="red" stroke="red" stroke-width="1"/>
+<polygon points="217.0,-30.0 215.0,-32.0 211.0,-31.0 208.0,-34.0 210.0,-37.0 209.0,-39.0 206.0,-36.0 202.0,-37.0 198.0,-35.0 195.0,-38.0 193.0,-36.0 196.0,-34.0 194.0,-30.0 196.0,-26.0 193.0,-24.0 195.0,-22.0 198.0,-25.0 202.0,-23.0 206.0,-24.0 209.0,-21.0 210.0,-23.0 208.0,-26.0 211.0,-29.0 215.0,-28.0" fill="blue" stroke="blue" stroke-width="1"/>
+<polygon points="168.0,30.0 166.0,28.0 162.0,29.0 159.0,26.0 161.0,23.0 160.0,21.0 157.0,24.0 153.0,23.0 149.0,25.0 146.0,22.0 144.0,24.0 147.0,26.0 145.0,30.0 147.0,34.0 144.0,36.0 146.0,38.0 149.0,35.0 153.0,37.0 157.0,36.0 160.0,39.0 161.0,37.0 159.0,34.0 162.0,31.0 166.0,32.0" fill="green" stroke="green" stroke-width="1"/>
+<polygon points="152.0,90.0 150.0,88.0 146.0,89.0 143.0,86.0 145.0,83.0 144.0,81.0 141.0,84.0 137.0,83.0 133.0,85.0 130.0,82.0 128.0,84.0 131.0,86.0 129.0,90.0 131.0,94.0 128.0,96.0 130.0,98.0 133.0,95.0 137.0,97.0 141.0,96.0 144.0,99.0 145.0,97.0 143.0,94.0 146.0,91.0 150.0,92.0" fill="orange" stroke="orange" stroke-width="1"/>
+</svg></div>
+  <p>Indulás előtt kérdezd meg, ki fog nyerni! A verseny végén írd ki, hogy eltalálta-e. A tipp is legyen kint a képen.</p>
+  <details><summary>Tipp</summary><p>tipp = input(&quot;Ki nyer? &quot;) – a választ a parancssori ablakba kell beírni. Ha nagybetűvel vagy szóközzel írja be, nem egyezik: tipp.lower().strip() segít. Összehasonlítás: if nevek[gyoztes] == tipp:</p></details>
+</article>
+<article class="kartya" id="f5">
+  <div class="fej"><span class="szam">5.</span><h2>Turbó és csapda</h2><span class="szint sz3" title="Nehéz">★★★</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-242.5 -133.5 495.0 315.5" role="img">
+<rect x="-242.5" y="-133.5" width="495.0" height="315.5" fill="white"/>
+<polyline points="-230.0,-120.0 240.0,-120.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,-60.0 240.0,-60.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,-0.0 240.0,-0.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,60.0 240.0,60.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,120.0 240.0,120.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,-120.0 -200.0,120.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,120.0 210.0,120.0 210.0,110.0 200.0,110.0 200.0,120.0" fill="black"/>
+<polyline points="200.0,120.0 210.0,120.0 210.0,110.0 200.0,110.0 200.0,120.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,110.0 220.0,110.0 220.0,100.0 210.0,100.0 210.0,110.0" fill="black"/>
+<polyline points="210.0,110.0 220.0,110.0 220.0,100.0 210.0,100.0 210.0,110.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,100.0 210.0,100.0 210.0,90.0 200.0,90.0 200.0,100.0" fill="black"/>
+<polyline points="200.0,100.0 210.0,100.0 210.0,90.0 200.0,90.0 200.0,100.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,90.0 220.0,90.0 220.0,80.0 210.0,80.0 210.0,90.0" fill="black"/>
+<polyline points="210.0,90.0 220.0,90.0 220.0,80.0 210.0,80.0 210.0,90.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,80.0 210.0,80.0 210.0,70.0 200.0,70.0 200.0,80.0" fill="black"/>
+<polyline points="200.0,80.0 210.0,80.0 210.0,70.0 200.0,70.0 200.0,80.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,70.0 220.0,70.0 220.0,60.0 210.0,60.0 210.0,70.0" fill="black"/>
+<polyline points="210.0,70.0 220.0,70.0 220.0,60.0 210.0,60.0 210.0,70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,60.0 210.0,60.0 210.0,50.0 200.0,50.0 200.0,60.0" fill="black"/>
+<polyline points="200.0,60.0 210.0,60.0 210.0,50.0 200.0,50.0 200.0,60.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,50.0 220.0,50.0 220.0,40.0 210.0,40.0 210.0,50.0" fill="black"/>
+<polyline points="210.0,50.0 220.0,50.0 220.0,40.0 210.0,40.0 210.0,50.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,40.0 210.0,40.0 210.0,30.0 200.0,30.0 200.0,40.0" fill="black"/>
+<polyline points="200.0,40.0 210.0,40.0 210.0,30.0 200.0,30.0 200.0,40.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,30.0 220.0,30.0 220.0,20.0 210.0,20.0 210.0,30.0" fill="black"/>
+<polyline points="210.0,30.0 220.0,30.0 220.0,20.0 210.0,20.0 210.0,30.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,20.0 210.0,20.0 210.0,10.0 200.0,10.0 200.0,20.0" fill="black"/>
+<polyline points="200.0,20.0 210.0,20.0 210.0,10.0 200.0,10.0 200.0,20.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,10.0 220.0,10.0 220.0,-0.0 210.0,-0.0 210.0,10.0" fill="black"/>
+<polyline points="210.0,10.0 220.0,10.0 220.0,-0.0 210.0,-0.0 210.0,10.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-0.0 210.0,-0.0 210.0,-10.0 200.0,-10.0 200.0,-0.0" fill="black"/>
+<polyline points="200.0,-0.0 210.0,-0.0 210.0,-10.0 200.0,-10.0 200.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-10.0 220.0,-10.0 220.0,-20.0 210.0,-20.0 210.0,-10.0" fill="black"/>
+<polyline points="210.0,-10.0 220.0,-10.0 220.0,-20.0 210.0,-20.0 210.0,-10.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-20.0 210.0,-20.0 210.0,-30.0 200.0,-30.0 200.0,-20.0" fill="black"/>
+<polyline points="200.0,-20.0 210.0,-20.0 210.0,-30.0 200.0,-30.0 200.0,-20.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-30.0 220.0,-30.0 220.0,-40.0 210.0,-40.0 210.0,-30.0" fill="black"/>
+<polyline points="210.0,-30.0 220.0,-30.0 220.0,-40.0 210.0,-40.0 210.0,-30.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-40.0 210.0,-40.0 210.0,-50.0 200.0,-50.0 200.0,-40.0" fill="black"/>
+<polyline points="200.0,-40.0 210.0,-40.0 210.0,-50.0 200.0,-50.0 200.0,-40.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-50.0 220.0,-50.0 220.0,-60.0 210.0,-60.0 210.0,-50.0" fill="black"/>
+<polyline points="210.0,-50.0 220.0,-50.0 220.0,-60.0 210.0,-60.0 210.0,-50.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-60.0 210.0,-60.0 210.0,-70.0 200.0,-70.0 200.0,-60.0" fill="black"/>
+<polyline points="200.0,-60.0 210.0,-60.0 210.0,-70.0 200.0,-70.0 200.0,-60.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-70.0 220.0,-70.0 220.0,-80.0 210.0,-80.0 210.0,-70.0" fill="black"/>
+<polyline points="210.0,-70.0 220.0,-70.0 220.0,-80.0 210.0,-80.0 210.0,-70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-80.0 210.0,-80.0 210.0,-90.0 200.0,-90.0 200.0,-80.0" fill="black"/>
+<polyline points="200.0,-80.0 210.0,-80.0 210.0,-90.0 200.0,-90.0 200.0,-80.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-90.0 220.0,-90.0 220.0,-100.0 210.0,-100.0 210.0,-90.0" fill="black"/>
+<polyline points="210.0,-90.0 220.0,-90.0 220.0,-100.0 210.0,-100.0 210.0,-90.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-100.0 210.0,-100.0 210.0,-110.0 200.0,-110.0 200.0,-100.0" fill="black"/>
+<polyline points="200.0,-100.0 210.0,-100.0 210.0,-110.0 200.0,-110.0 200.0,-100.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-110.0 220.0,-110.0 220.0,-120.0 210.0,-120.0 210.0,-110.0" fill="black"/>
+<polyline points="210.0,-110.0 220.0,-110.0 220.0,-120.0 210.0,-120.0 210.0,-110.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-200.0" cy="-90.0" r="5.0" fill="gold"/>
+<circle cx="-198.0" cy="-30.0" r="5.0" fill="gold"/>
+<circle cx="-192.0" cy="30.0" r="5.0" fill="gray"/>
+<circle cx="-168.0" cy="-30.0" r="5.0" fill="gray"/>
+<circle cx="-178.0" cy="30.0" r="5.0" fill="gold"/>
+<circle cx="-141.0" cy="-30.0" r="5.0" fill="gold"/>
+<circle cx="-99.0" cy="30.0" r="5.0" fill="gray"/>
+<circle cx="-76.0" cy="-90.0" r="5.0" fill="gold"/>
+<circle cx="-89.0" cy="-30.0" r="5.0" fill="gray"/>
+<circle cx="-99.0" cy="30.0" r="5.0" fill="gray"/>
+<circle cx="-99.0" cy="30.0" r="5.0" fill="gold"/>
+<circle cx="-36.0" cy="-90.0" r="5.0" fill="gray"/>
+<circle cx="-62.0" cy="90.0" r="5.0" fill="gold"/>
+<circle cx="-27.0" cy="-90.0" r="5.0" fill="gold"/>
+<circle cx="-50.0" cy="-30.0" r="5.0" fill="gold"/>
+<circle cx="14.0" cy="-90.0" r="5.0" fill="gold"/>
+<circle cx="-25.0" cy="-30.0" r="5.0" fill="gold"/>
+<circle cx="0.0" cy="-30.0" r="5.0" fill="gray"/>
+<circle cx="-29.0" cy="30.0" r="5.0" fill="gold"/>
+<circle cx="76.0" cy="-90.0" r="5.0" fill="gold"/>
+<circle cx="49.0" cy="-30.0" r="5.0" fill="gold"/>
+<circle cx="107.0" cy="-90.0" r="5.0" fill="gold"/>
+<circle cx="35.0" cy="90.0" r="5.0" fill="gold"/>
+<circle cx="34.0" cy="30.0" r="5.0" fill="gold"/>
+<circle cx="135.0" cy="-90.0" r="5.0" fill="gold"/>
+<circle cx="59.0" cy="30.0" r="5.0" fill="gold"/>
+<circle cx="84.0" cy="30.0" r="5.0" fill="gold"/>
+<circle cx="72.0" cy="90.0" r="5.0" fill="gray"/>
+<circle cx="108.0" cy="-30.0" r="5.0" fill="gray"/>
+<text x="0.0" y="164.1" font-family="Arial, sans-serif" font-size="26.6" font-weight="bold" text-anchor="middle" fill="red">Győzött: piros!</text>
+<polygon points="216.0,-90.0 214.0,-92.0 210.0,-91.0 207.0,-94.0 209.0,-97.0 208.0,-99.0 205.0,-96.0 201.0,-97.0 197.0,-95.0 194.0,-98.0 192.0,-96.0 195.0,-94.0 193.0,-90.0 195.0,-86.0 192.0,-84.0 194.0,-82.0 197.0,-85.0 201.0,-83.0 205.0,-84.0 208.0,-81.0 209.0,-83.0 207.0,-86.0 210.0,-89.0 214.0,-88.0" fill="red" stroke="red" stroke-width="1"/>
+<polygon points="135.0,-30.0 133.0,-32.0 129.0,-31.0 126.0,-34.0 128.0,-37.0 127.0,-39.0 124.0,-36.0 120.0,-37.0 116.0,-35.0 113.0,-38.0 111.0,-36.0 114.0,-34.0 112.0,-30.0 114.0,-26.0 111.0,-24.0 113.0,-22.0 116.0,-25.0 120.0,-23.0 124.0,-24.0 127.0,-21.0 128.0,-23.0 126.0,-26.0 129.0,-29.0 133.0,-28.0" fill="blue" stroke="blue" stroke-width="1"/>
+<polygon points="159.0,30.0 157.0,28.0 153.0,29.0 150.0,26.0 152.0,23.0 151.0,21.0 148.0,24.0 144.0,23.0 140.0,25.0 137.0,22.0 135.0,24.0 138.0,26.0 136.0,30.0 138.0,34.0 135.0,36.0 137.0,38.0 140.0,35.0 144.0,37.0 148.0,36.0 151.0,39.0 152.0,37.0 150.0,34.0 153.0,31.0 157.0,32.0" fill="green" stroke="green" stroke-width="1"/>
+<polygon points="122.0,90.0 120.0,88.0 116.0,89.0 113.0,86.0 115.0,83.0 114.0,81.0 111.0,84.0 107.0,83.0 103.0,85.0 100.0,82.0 98.0,84.0 101.0,86.0 99.0,90.0 101.0,94.0 98.0,96.0 100.0,98.0 103.0,95.0 107.0,97.0 111.0,96.0 114.0,99.0 115.0,97.0 113.0,94.0 116.0,91.0 120.0,92.0" fill="orange" stroke="orange" stroke-width="1"/>
+</svg></div>
+  <p>Legyen izgalmasabb a verseny! Minden lépésnél 10 % eséllyel turbó jön (25-öt lép, sárga pöttyöt hagy), 5 % eséllyel a teknős elalszik (nem lép, szürke pöttyöt hagy). Különben sima lépés jön.</p>
+  <details><summary>Tipp</summary><p>esely = random.random() egy szám 0 és 1 között. if esely &lt; 0.05: alszik, elif esely &lt; 0.15: turbó (ez 0.05 és 0.15 között van, vagyis 10 %), else: sima lépés. Pötty: v.dot(10, &quot;gold&quot;).</p></details>
+</article>
+<article class="kartya" id="f6">
+  <div class="fej"><span class="szam">6.</span><h2>Célfotó</h2><span class="szint sz3" title="Nehéz">★★★</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-242.5 -133.5 524.2 367.5" role="img">
+<rect x="-242.5" y="-133.5" width="524.2" height="367.5" fill="white"/>
+<polyline points="-230.0,-120.0 240.0,-120.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,-60.0 240.0,-60.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,-0.0 240.0,-0.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,60.0 240.0,60.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-230.0,120.0 240.0,120.0" fill="none" stroke="gray" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,-120.0 -200.0,120.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,120.0 210.0,120.0 210.0,110.0 200.0,110.0 200.0,120.0" fill="black"/>
+<polyline points="200.0,120.0 210.0,120.0 210.0,110.0 200.0,110.0 200.0,120.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,110.0 220.0,110.0 220.0,100.0 210.0,100.0 210.0,110.0" fill="black"/>
+<polyline points="210.0,110.0 220.0,110.0 220.0,100.0 210.0,100.0 210.0,110.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,100.0 210.0,100.0 210.0,90.0 200.0,90.0 200.0,100.0" fill="black"/>
+<polyline points="200.0,100.0 210.0,100.0 210.0,90.0 200.0,90.0 200.0,100.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,90.0 220.0,90.0 220.0,80.0 210.0,80.0 210.0,90.0" fill="black"/>
+<polyline points="210.0,90.0 220.0,90.0 220.0,80.0 210.0,80.0 210.0,90.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,80.0 210.0,80.0 210.0,70.0 200.0,70.0 200.0,80.0" fill="black"/>
+<polyline points="200.0,80.0 210.0,80.0 210.0,70.0 200.0,70.0 200.0,80.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,70.0 220.0,70.0 220.0,60.0 210.0,60.0 210.0,70.0" fill="black"/>
+<polyline points="210.0,70.0 220.0,70.0 220.0,60.0 210.0,60.0 210.0,70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,60.0 210.0,60.0 210.0,50.0 200.0,50.0 200.0,60.0" fill="black"/>
+<polyline points="200.0,60.0 210.0,60.0 210.0,50.0 200.0,50.0 200.0,60.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,50.0 220.0,50.0 220.0,40.0 210.0,40.0 210.0,50.0" fill="black"/>
+<polyline points="210.0,50.0 220.0,50.0 220.0,40.0 210.0,40.0 210.0,50.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,40.0 210.0,40.0 210.0,30.0 200.0,30.0 200.0,40.0" fill="black"/>
+<polyline points="200.0,40.0 210.0,40.0 210.0,30.0 200.0,30.0 200.0,40.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,30.0 220.0,30.0 220.0,20.0 210.0,20.0 210.0,30.0" fill="black"/>
+<polyline points="210.0,30.0 220.0,30.0 220.0,20.0 210.0,20.0 210.0,30.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,20.0 210.0,20.0 210.0,10.0 200.0,10.0 200.0,20.0" fill="black"/>
+<polyline points="200.0,20.0 210.0,20.0 210.0,10.0 200.0,10.0 200.0,20.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,10.0 220.0,10.0 220.0,-0.0 210.0,-0.0 210.0,10.0" fill="black"/>
+<polyline points="210.0,10.0 220.0,10.0 220.0,-0.0 210.0,-0.0 210.0,10.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-0.0 210.0,-0.0 210.0,-10.0 200.0,-10.0 200.0,-0.0" fill="black"/>
+<polyline points="200.0,-0.0 210.0,-0.0 210.0,-10.0 200.0,-10.0 200.0,-0.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-10.0 220.0,-10.0 220.0,-20.0 210.0,-20.0 210.0,-10.0" fill="black"/>
+<polyline points="210.0,-10.0 220.0,-10.0 220.0,-20.0 210.0,-20.0 210.0,-10.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-20.0 210.0,-20.0 210.0,-30.0 200.0,-30.0 200.0,-20.0" fill="black"/>
+<polyline points="200.0,-20.0 210.0,-20.0 210.0,-30.0 200.0,-30.0 200.0,-20.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-30.0 220.0,-30.0 220.0,-40.0 210.0,-40.0 210.0,-30.0" fill="black"/>
+<polyline points="210.0,-30.0 220.0,-30.0 220.0,-40.0 210.0,-40.0 210.0,-30.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-40.0 210.0,-40.0 210.0,-50.0 200.0,-50.0 200.0,-40.0" fill="black"/>
+<polyline points="200.0,-40.0 210.0,-40.0 210.0,-50.0 200.0,-50.0 200.0,-40.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-50.0 220.0,-50.0 220.0,-60.0 210.0,-60.0 210.0,-50.0" fill="black"/>
+<polyline points="210.0,-50.0 220.0,-50.0 220.0,-60.0 210.0,-60.0 210.0,-50.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-60.0 210.0,-60.0 210.0,-70.0 200.0,-70.0 200.0,-60.0" fill="black"/>
+<polyline points="200.0,-60.0 210.0,-60.0 210.0,-70.0 200.0,-70.0 200.0,-60.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-70.0 220.0,-70.0 220.0,-80.0 210.0,-80.0 210.0,-70.0" fill="black"/>
+<polyline points="210.0,-70.0 220.0,-70.0 220.0,-80.0 210.0,-80.0 210.0,-70.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-80.0 210.0,-80.0 210.0,-90.0 200.0,-90.0 200.0,-80.0" fill="black"/>
+<polyline points="200.0,-80.0 210.0,-80.0 210.0,-90.0 200.0,-90.0 200.0,-80.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-90.0 220.0,-90.0 220.0,-100.0 210.0,-100.0 210.0,-90.0" fill="black"/>
+<polyline points="210.0,-90.0 220.0,-90.0 220.0,-100.0 210.0,-100.0 210.0,-90.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-100.0 210.0,-100.0 210.0,-110.0 200.0,-110.0 200.0,-100.0" fill="black"/>
+<polyline points="200.0,-100.0 210.0,-100.0 210.0,-110.0 200.0,-110.0 200.0,-100.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210.0,-110.0 220.0,-110.0 220.0,-120.0 210.0,-120.0 210.0,-110.0" fill="black"/>
+<polyline points="210.0,-110.0 220.0,-110.0 220.0,-120.0 210.0,-120.0 210.0,-110.0" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="245.0" y="-24.7" font-family="Arial, sans-serif" font-size="21.3" font-weight="bold" text-anchor="start" fill="black">1.</text>
+<text x="245.0" y="-84.7" font-family="Arial, sans-serif" font-size="21.3" font-weight="bold" text-anchor="start" fill="black">2.</text>
+<text x="245.0" y="95.3" font-family="Arial, sans-serif" font-size="21.3" font-weight="bold" text-anchor="start" fill="black">3.</text>
+<text x="245.0" y="35.3" font-family="Arial, sans-serif" font-size="21.3" font-weight="bold" text-anchor="start" fill="black">4.</text>
+<text x="-60.0" y="145.9" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="start" fill="blue">1. kék</text>
+<text x="-60.0" y="169.9" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="start" fill="red">2. piros</text>
+<text x="-60.0" y="193.9" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="start" fill="orange">3. narancs</text>
+<text x="-60.0" y="217.9" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="start" fill="green">4. zöld</text>
+<polygon points="220.0,-90.0 218.0,-92.0 214.0,-91.0 211.0,-94.0 213.0,-97.0 212.0,-99.0 209.0,-96.0 205.0,-97.0 201.0,-95.0 198.0,-98.0 196.0,-96.0 199.0,-94.0 197.0,-90.0 199.0,-86.0 196.0,-84.0 198.0,-82.0 201.0,-85.0 205.0,-83.0 209.0,-84.0 212.0,-81.0 213.0,-83.0 211.0,-86.0 214.0,-89.0 218.0,-88.0" fill="red" stroke="red" stroke-width="1"/>
+<polygon points="218.0,-30.0 216.0,-32.0 212.0,-31.0 209.0,-34.0 211.0,-37.0 210.0,-39.0 207.0,-36.0 203.0,-37.0 199.0,-35.0 196.0,-38.0 194.0,-36.0 197.0,-34.0 195.0,-30.0 197.0,-26.0 194.0,-24.0 196.0,-22.0 199.0,-25.0 203.0,-23.0 207.0,-24.0 210.0,-21.0 211.0,-23.0 209.0,-26.0 212.0,-29.0 216.0,-28.0" fill="blue" stroke="blue" stroke-width="1"/>
+<polygon points="219.0,30.0 217.0,28.0 213.0,29.0 210.0,26.0 212.0,23.0 211.0,21.0 208.0,24.0 204.0,23.0 200.0,25.0 197.0,22.0 195.0,24.0 198.0,26.0 196.0,30.0 198.0,34.0 195.0,36.0 197.0,38.0 200.0,35.0 204.0,37.0 208.0,36.0 211.0,39.0 212.0,37.0 210.0,34.0 213.0,31.0 217.0,32.0" fill="green" stroke="green" stroke-width="1"/>
+<polygon points="221.0,90.0 219.0,88.0 215.0,89.0 212.0,86.0 214.0,83.0 213.0,81.0 210.0,84.0 206.0,83.0 202.0,85.0 199.0,82.0 197.0,84.0 200.0,86.0 198.0,90.0 200.0,94.0 197.0,96.0 199.0,98.0 202.0,95.0 206.0,97.0 210.0,96.0 213.0,99.0 214.0,97.0 212.0,94.0 215.0,91.0 219.0,92.0" fill="orange" stroke="orange" stroke-width="1"/>
+</svg></div>
+  <p>Ne álljon meg a verseny az első győztesnél: várd meg mind a 4 teknőst! A cél mellé írd ki a helyezésüket, alá pedig az eredménylistát.</p>
+  <details><summary>Tipp</summary><p>beert = [] lista. while len(beert) &lt; 4:. Aki már beért, az ne lépjen: if i not in beert:. A helyezés: len(beert), miután hozzáadtad (beert.append(i)).</p></details>
+</article>
+<article class="kartya" id="f7">
+  <div class="fej"><span class="szam">7.</span><h2>Bajnokság</h2><span class="szint sz3" title="Nehéz">★★★</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-182.5 -185.9 359.6 347.9" role="img">
+<rect x="-182.5" y="-185.9" width="359.6" height="347.9" fill="white"/>
+<text x="0.0" y="-155.3" font-family="Arial, sans-serif" font-size="23.9" font-weight="bold" text-anchor="middle" fill="black">Bajnokság – 5 futam</text>
+<polygon points="-170.0,80.0 -110.0,80.0 -110.0,80.0 -170.0,80.0 -170.0,80.0" fill="red"/>
+<polyline points="-170.0,80.0 -110.0,80.0 -110.0,80.0 -170.0,80.0 -170.0,80.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-140.0" y="70.9" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">0</text>
+<text x="-140.0" y="101.2" font-family="Arial, sans-serif" font-size="17.3" text-anchor="middle" fill="black">piros</text>
+<polygon points="-80.0,80.0 -20.0,80.0 -20.0,80.0 -80.0,80.0 -80.0,80.0" fill="blue"/>
+<polyline points="-80.0,80.0 -20.0,80.0 -20.0,80.0 -80.0,80.0 -80.0,80.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="-50.0" y="70.9" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">0</text>
+<text x="-50.0" y="101.2" font-family="Arial, sans-serif" font-size="17.3" text-anchor="middle" fill="black">kék</text>
+<polygon points="10.0,80.0 70.0,80.0 70.0,-20.0 10.0,-20.0 10.0,80.0" fill="green"/>
+<polyline points="10.0,80.0 70.0,80.0 70.0,-20.0 10.0,-20.0 10.0,80.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40.0" y="-29.1" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">2</text>
+<text x="40.0" y="101.2" font-family="Arial, sans-serif" font-size="17.3" text-anchor="middle" fill="black">zöld</text>
+<polygon points="100.0,80.0 160.0,80.0 160.0,-70.0 100.0,-70.0 100.0,80.0" fill="orange"/>
+<polyline points="100.0,80.0 160.0,80.0 160.0,-70.0 100.0,-70.0 100.0,80.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="130.0" y="-79.1" font-family="Arial, sans-serif" font-size="18.6" font-weight="bold" text-anchor="middle" fill="black">3</text>
+<text x="130.0" y="101.2" font-family="Arial, sans-serif" font-size="17.3" text-anchor="middle" fill="black">narancs</text>
+<text x="0.0" y="144.1" font-family="Arial, sans-serif" font-size="26.6" font-weight="bold" text-anchor="middle" fill="orange">Bajnok: narancs</text>
+</svg></div>
+  <p>Rendezz 5 futamot! Minden futam győztese 1 pontot kap. A végén töröld le a pályát, és rajzolj oszlopdiagramot a pontokról. Írd ki a bajnokot!</p>
+  <details><summary>Tipp</summary><p>Írj futam() függvényt, ami visszaküldi a teknősöket a rajtra, lefuttatja a versenyt, és visszaadja a győztes sorszámát. pontok = [0, 0, 0, 0], és pontok[gy] = pontok[gy] + 1. A bajnok: pontok.index(max(pontok)). Törlés: t.clear(). Szorgalmi: mi legyen döntetlennél?</p></details>
+</article>
+</main>
+<section class="sorozat" id="muveszet"><h2>🎨 Generatív művészet</h2><p>Itt a véletlen a művész: minden futtatás új képet fest. <b>A végén kiállítás:</b> a legszebb képedet hagyd kint a képernyőn, adj neki címet, és körbejárunk. Mindenki szavazhat a kedvencére!</p></section>
+<div class="racs">
+<article class="kartya" id="f8">
+  <div class="fej"><span class="szam">8.</span><h2>Csillagos ég</h2><span class="szint sz1" title="Bemelegítő">★☆☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-312.0 -212.5 622.5 427.0" role="img">
+<rect x="-312.0" y="-212.5" width="622.5" height="427.0" fill="midnightblue"/>
+<circle cx="-163.0" cy="-91.0" r="0.5" fill="lightyellow"/>
+<circle cx="-180.0" cy="-53.0" r="2.0" fill="lightyellow"/>
+<circle cx="88.0" cy="93.0" r="0.5" fill="lightyellow"/>
+<circle cx="-271.0" cy="1.0" r="2.0" fill="lightblue"/>
+<circle cx="-298.0" cy="-156.0" r="2.0" fill="lightyellow"/>
+<circle cx="-66.0" cy="-102.0" r="0.5" fill="lightyellow"/>
+<circle cx="-269.0" cy="189.0" r="0.5" fill="lightblue"/>
+<circle cx="254.0" cy="196.0" r="2.0" fill="lightblue"/>
+<circle cx="-79.0" cy="-16.0" r="0.5" fill="lightblue"/>
+<circle cx="-73.0" cy="-191.0" r="2.0" fill="lightyellow"/>
+<circle cx="266.0" cy="81.0" r="1.5" fill="white"/>
+<circle cx="-76.0" cy="-189.0" r="2.0" fill="lightyellow"/>
+<circle cx="-278.0" cy="-13.0" r="2.5" fill="lightblue"/>
+<circle cx="-198.0" cy="105.0" r="1.5" fill="white"/>
+<circle cx="40.0" cy="-169.0" r="2.5" fill="lightyellow"/>
+<circle cx="219.0" cy="-143.0" r="1.0" fill="lightyellow"/>
+<circle cx="-10.0" cy="-100.0" r="2.0" fill="lightblue"/>
+<circle cx="102.0" cy="-101.0" r="0.5" fill="lightyellow"/>
+<circle cx="-52.0" cy="-180.0" r="2.0" fill="lightyellow"/>
+<circle cx="-123.0" cy="13.0" r="2.5" fill="lightblue"/>
+<circle cx="83.0" cy="156.0" r="2.0" fill="lightblue"/>
+<circle cx="220.0" cy="145.0" r="1.0" fill="lightblue"/>
+<circle cx="102.0" cy="11.0" r="2.0" fill="lightblue"/>
+<circle cx="-270.0" cy="-40.0" r="0.5" fill="lightyellow"/>
+<circle cx="292.0" cy="-1.0" r="1.0" fill="white"/>
+<circle cx="214.0" cy="84.0" r="0.5" fill="white"/>
+<circle cx="252.0" cy="-80.0" r="1.0" fill="lightyellow"/>
+<circle cx="226.0" cy="24.0" r="2.5" fill="lightyellow"/>
+<circle cx="170.0" cy="63.0" r="2.5" fill="lightblue"/>
+<circle cx="-295.0" cy="4.0" r="2.5" fill="white"/>
+<circle cx="231.0" cy="-198.0" r="2.5" fill="white"/>
+<circle cx="136.0" cy="172.0" r="2.0" fill="lightyellow"/>
+<circle cx="283.0" cy="-83.0" r="1.0" fill="lightblue"/>
+<circle cx="123.0" cy="-48.0" r="1.5" fill="lightyellow"/>
+<circle cx="54.0" cy="200.0" r="2.5" fill="lightblue"/>
+<circle cx="39.0" cy="-34.0" r="2.5" fill="white"/>
+<circle cx="-65.0" cy="-125.0" r="1.0" fill="lightblue"/>
+<circle cx="298.0" cy="108.0" r="0.5" fill="lightblue"/>
+<circle cx="-39.0" cy="184.0" r="0.5" fill="white"/>
+<circle cx="-283.0" cy="-31.0" r="0.5" fill="lightyellow"/>
+<circle cx="-45.0" cy="63.0" r="0.5" fill="lightblue"/>
+<circle cx="-111.0" cy="24.0" r="1.5" fill="white"/>
+<circle cx="-129.0" cy="119.0" r="1.5" fill="lightblue"/>
+<circle cx="-128.0" cy="-136.0" r="1.5" fill="lightblue"/>
+<circle cx="1.0" cy="-32.0" r="1.5" fill="lightyellow"/>
+<circle cx="185.0" cy="142.0" r="0.5" fill="lightyellow"/>
+<circle cx="95.0" cy="25.0" r="2.0" fill="white"/>
+<circle cx="-36.0" cy="145.0" r="1.5" fill="lightblue"/>
+<circle cx="222.0" cy="93.0" r="2.5" fill="lightyellow"/>
+<circle cx="-279.0" cy="85.0" r="0.5" fill="lightyellow"/>
+<circle cx="-151.0" cy="182.0" r="1.0" fill="lightyellow"/>
+<circle cx="218.0" cy="-147.0" r="2.0" fill="lightblue"/>
+<circle cx="-75.0" cy="-122.0" r="2.5" fill="lightyellow"/>
+<circle cx="-72.0" cy="-68.0" r="0.5" fill="lightyellow"/>
+<circle cx="289.0" cy="36.0" r="2.0" fill="white"/>
+<circle cx="5.0" cy="136.0" r="1.0" fill="white"/>
+<circle cx="13.0" cy="164.0" r="0.5" fill="lightyellow"/>
+<circle cx="5.0" cy="-180.0" r="1.0" fill="lightyellow"/>
+<circle cx="278.0" cy="71.0" r="1.0" fill="white"/>
+<circle cx="274.0" cy="181.0" r="2.5" fill="white"/>
+<circle cx="283.0" cy="-35.0" r="1.0" fill="lightblue"/>
+<circle cx="221.0" cy="181.0" r="2.0" fill="white"/>
+<circle cx="55.0" cy="150.0" r="1.0" fill="lightblue"/>
+<circle cx="143.0" cy="-102.0" r="1.0" fill="lightyellow"/>
+<circle cx="-194.0" cy="-140.0" r="2.0" fill="lightyellow"/>
+<circle cx="216.0" cy="-55.0" r="0.5" fill="lightyellow"/>
+<circle cx="111.0" cy="56.0" r="0.5" fill="white"/>
+<circle cx="-95.0" cy="33.0" r="2.5" fill="white"/>
+<circle cx="47.0" cy="-19.0" r="1.0" fill="lightyellow"/>
+<circle cx="-202.0" cy="6.0" r="2.5" fill="lightyellow"/>
+<circle cx="247.0" cy="-48.0" r="2.5" fill="white"/>
+<circle cx="-234.0" cy="-171.0" r="0.5" fill="white"/>
+<circle cx="-164.0" cy="114.0" r="1.0" fill="lightblue"/>
+<circle cx="-82.0" cy="63.0" r="1.5" fill="lightblue"/>
+<circle cx="218.0" cy="70.0" r="1.5" fill="lightyellow"/>
+<circle cx="48.0" cy="142.0" r="1.5" fill="white"/>
+<circle cx="200.0" cy="131.0" r="2.5" fill="lightblue"/>
+<circle cx="-194.0" cy="36.0" r="0.5" fill="lightyellow"/>
+<circle cx="-226.0" cy="6.0" r="1.0" fill="white"/>
+<circle cx="49.0" cy="142.0" r="2.5" fill="lightblue"/>
+<circle cx="87.0" cy="161.0" r="2.5" fill="lightblue"/>
+<circle cx="-71.0" cy="-89.0" r="0.5" fill="lightyellow"/>
+<circle cx="73.0" cy="49.0" r="2.5" fill="lightblue"/>
+<circle cx="-183.0" cy="-34.0" r="1.5" fill="white"/>
+<circle cx="-254.0" cy="49.0" r="0.5" fill="lightblue"/>
+<circle cx="-286.0" cy="154.0" r="2.0" fill="white"/>
+<circle cx="-260.0" cy="104.0" r="1.0" fill="lightblue"/>
+<circle cx="131.0" cy="118.0" r="0.5" fill="lightyellow"/>
+<circle cx="-129.0" cy="-148.0" r="1.0" fill="white"/>
+<circle cx="-195.0" cy="-22.0" r="2.0" fill="lightblue"/>
+<circle cx="1.0" cy="-81.0" r="1.5" fill="lightblue"/>
+<circle cx="188.0" cy="39.0" r="0.5" fill="white"/>
+<circle cx="25.0" cy="180.0" r="0.5" fill="white"/>
+<circle cx="2.0" cy="-171.0" r="2.5" fill="lightyellow"/>
+<circle cx="160.0" cy="-0.0" r="1.5" fill="lightyellow"/>
+<circle cx="-236.0" cy="168.0" r="1.5" fill="lightblue"/>
+<circle cx="166.0" cy="143.0" r="1.5" fill="white"/>
+<circle cx="255.0" cy="-152.0" r="2.0" fill="lightblue"/>
+<circle cx="64.0" cy="68.0" r="1.0" fill="lightblue"/>
+<circle cx="-88.0" cy="43.0" r="1.0" fill="white"/>
+<circle cx="69.0" cy="159.0" r="1.5" fill="white"/>
+<circle cx="158.0" cy="154.0" r="2.5" fill="lightblue"/>
+<circle cx="47.0" cy="84.0" r="2.0" fill="lightyellow"/>
+<circle cx="-258.0" cy="33.0" r="1.0" fill="lightyellow"/>
+<circle cx="292.0" cy="45.0" r="1.0" fill="lightyellow"/>
+<circle cx="-197.0" cy="-78.0" r="2.5" fill="lightblue"/>
+<circle cx="-206.0" cy="75.0" r="1.0" fill="white"/>
+<circle cx="-51.0" cy="-5.0" r="0.5" fill="lightyellow"/>
+<circle cx="264.0" cy="164.0" r="0.5" fill="white"/>
+<circle cx="-290.0" cy="52.0" r="1.5" fill="lightyellow"/>
+<circle cx="180.0" cy="122.0" r="0.5" fill="lightblue"/>
+<circle cx="35.0" cy="161.0" r="2.5" fill="lightblue"/>
+<circle cx="-123.0" cy="109.0" r="1.0" fill="white"/>
+<circle cx="27.0" cy="44.0" r="0.5" fill="lightblue"/>
+<circle cx="226.0" cy="-108.0" r="1.5" fill="white"/>
+<circle cx="-89.0" cy="128.0" r="2.5" fill="lightblue"/>
+<circle cx="-268.0" cy="-199.0" r="1.5" fill="lightblue"/>
+<circle cx="266.0" cy="-182.0" r="1.0" fill="white"/>
+<circle cx="6.0" cy="-21.0" r="2.5" fill="white"/>
+<circle cx="-251.0" cy="-165.0" r="1.0" fill="lightyellow"/>
+<circle cx="-235.0" cy="-149.0" r="2.0" fill="lightyellow"/>
+<circle cx="262.0" cy="72.0" r="2.5" fill="lightyellow"/>
+<circle cx="250.0" cy="-32.0" r="0.5" fill="lightyellow"/>
+<circle cx="46.0" cy="113.0" r="1.5" fill="lightyellow"/>
+<circle cx="-276.0" cy="-130.0" r="2.0" fill="lightblue"/>
+<circle cx="-281.0" cy="169.0" r="1.5" fill="lightblue"/>
+<circle cx="-159.0" cy="-103.0" r="1.0" fill="white"/>
+<circle cx="-35.0" cy="59.0" r="2.0" fill="lightblue"/>
+<circle cx="110.0" cy="112.0" r="2.5" fill="white"/>
+<circle cx="-61.0" cy="-48.0" r="0.5" fill="white"/>
+<circle cx="241.0" cy="38.0" r="2.5" fill="lightblue"/>
+<circle cx="148.0" cy="-151.0" r="1.0" fill="white"/>
+<circle cx="20.0" cy="-53.0" r="2.0" fill="white"/>
+<circle cx="122.0" cy="28.0" r="2.5" fill="lightblue"/>
+<circle cx="-19.0" cy="-130.0" r="1.0" fill="white"/>
+<circle cx="-227.0" cy="-190.0" r="2.5" fill="lightblue"/>
+<circle cx="77.0" cy="119.0" r="2.5" fill="white"/>
+<circle cx="19.0" cy="48.0" r="1.5" fill="lightblue"/>
+<circle cx="80.0" cy="116.0" r="2.0" fill="lightblue"/>
+<circle cx="-213.0" cy="137.0" r="2.5" fill="lightblue"/>
+<circle cx="284.0" cy="7.0" r="1.0" fill="white"/>
+<circle cx="-44.0" cy="-18.0" r="1.0" fill="lightblue"/>
+<circle cx="-247.0" cy="-53.0" r="2.0" fill="lightblue"/>
+<circle cx="56.0" cy="4.0" r="2.5" fill="white"/>
+<circle cx="257.0" cy="-173.0" r="0.5" fill="lightblue"/>
+<circle cx="-208.0" cy="70.0" r="0.5" fill="lightyellow"/>
+<circle cx="-215.0" cy="129.0" r="2.5" fill="lightblue"/>
+<circle cx="-217.0" cy="-27.0" r="1.0" fill="lightyellow"/>
+<circle cx="143.0" cy="-3.0" r="1.0" fill="lightyellow"/>
+<circle cx="148.0" cy="136.0" r="2.5" fill="lightyellow"/>
+<circle cx="180.0" cy="-120.0" r="45.0" fill="lightyellow"/>
+<circle cx="205.0" cy="-135.0" r="45.0" fill="midnightblue"/>
+</svg></div>
+  <p>Sötétkék háttérre rajzolj 150 csillagot véletlen helyre, véletlen méretben (1–5) és véletlen színben (fehér, halványsárga, halványkék)! A sarokba jöhet egy holdsarló.</p>
+  <details><summary>Tipp</summary><p>Háttér: t.bgcolor(&quot;midnightblue&quot;). Csillag: t.goto(x, y) után t.dot(meret, szin). Szín: random.choice([&quot;white&quot;, &quot;lightyellow&quot;, &quot;lightblue&quot;]). Holdsarló: egy sárga pötty, és rá kicsit elcsúsztatva egy háttérszínű.</p></details>
+</article>
+<article class="kartya" id="f9">
+  <div class="fej"><span class="szam">9.</span><h2>Buborékok</h2><span class="szint sz1" title="Bemelegítő">★☆☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-303.3 -220.5 608.7 460.0" role="img">
+<rect x="-303.3" y="-220.5" width="608.7" height="460.0" fill="white"/>
+<polyline points="41.0,166.0 48.3,164.4 54.4,160.0 58.1,153.6 58.9,146.1 56.6,139.0 51.6,133.4 44.7,130.4 37.3,130.4 30.4,133.4 25.4,139.0 23.1,146.1 23.9,153.6 27.6,160.0 33.7,164.4 41.0,166.0" fill="none" stroke="rgb(65,126,115)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="153.0,107.0 165.3,104.7 175.9,98.1 183.4,88.2 186.9,76.1 185.7,63.7 180.1,52.5 170.9,44.1 159.2,39.6 146.8,39.6 135.1,44.1 125.9,52.5 120.3,63.7 119.1,76.1 122.6,88.2 130.1,98.1 140.7,104.7 153.0,107.0" fill="none" stroke="rgb(24,7,213)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="61.0,216.0 73.7,213.8 84.8,207.3 93.0,197.5 97.4,185.4 97.4,172.6 93.0,160.5 84.8,150.7 73.7,144.2 61.0,142.0 48.3,144.2 37.2,150.7 29.0,160.5 24.6,172.6 24.6,185.4 29.0,197.5 37.2,207.3 48.3,213.8 61.0,216.0" fill="none" stroke="rgb(177,68,204)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="233.0,175.0 248.3,172.5 261.9,165.1 272.3,153.7 278.6,139.5 279.8,124.1 276.0,109.1 267.6,96.2 255.4,86.7 240.7,81.6 225.3,81.6 210.6,86.7 198.4,96.2 190.0,109.1 186.2,124.1 187.4,139.5 193.7,153.7 204.1,165.1 217.7,172.5 233.0,175.0" fill="none" stroke="rgb(230,8,6)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-246.0,29.0 -231.7,26.6 -219.0,19.7 -209.2,9.1 -203.3,-4.2 -202.2,-18.6 -205.7,-32.7 -213.6,-44.8 -225.1,-53.7 -238.8,-58.4 -253.2,-58.4 -266.9,-53.7 -278.4,-44.8 -286.3,-32.7 -289.8,-18.6 -288.7,-4.2 -282.8,9.1 -273.0,19.7 -260.3,26.6 -246.0,29.0" fill="none" stroke="rgb(175,247,185)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-137.0,-1.0 -123.0,-3.3 -110.6,-10.1 -101.0,-20.5 -95.3,-33.4 -94.1,-47.6 -97.6,-61.3 -105.4,-73.1 -116.5,-81.8 -129.9,-86.4 -144.1,-86.4 -157.5,-81.8 -168.6,-73.1 -176.4,-61.3 -179.9,-47.6 -178.7,-33.4 -173.0,-20.5 -163.4,-10.1 -151.0,-3.3 -137.0,-1.0" fill="none" stroke="rgb(239,141,88)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="139.0,-31.0 148.2,-32.8 156.0,-38.0 161.2,-45.8 163.0,-55.0 161.2,-64.2 156.0,-72.0 148.2,-77.2 139.0,-79.0 129.8,-77.2 122.0,-72.0 116.8,-64.2 115.0,-55.0 116.8,-45.8 122.0,-38.0 129.8,-32.8 139.0,-31.0" fill="none" stroke="rgb(243,236,106)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="222.0,-103.0 236.6,-105.4 249.6,-112.5 259.7,-123.4 265.6,-137.0 266.8,-151.7 263.2,-166.1 255.1,-178.5 243.4,-187.6 229.4,-192.4 214.6,-192.4 200.6,-187.6 188.9,-178.5 180.8,-166.1 177.2,-151.7 178.4,-137.0 184.3,-123.4 194.4,-112.5 207.4,-105.4 222.0,-103.0" fill="none" stroke="rgb(26,160,185)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-189.0,38.0 -178.3,35.9 -169.2,29.8 -163.1,20.7 -161.0,10.0 -163.1,-0.7 -169.2,-9.8 -178.3,-15.9 -189.0,-18.0 -199.7,-15.9 -208.8,-9.8 -214.9,-0.7 -217.0,10.0 -214.9,20.7 -208.8,29.8 -199.7,35.9 -189.0,38.0" fill="none" stroke="rgb(228,248,128)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="9.0,-126.0 21.7,-128.2 32.8,-134.7 41.0,-144.5 45.4,-156.6 45.4,-169.4 41.0,-181.5 32.8,-191.3 21.7,-197.8 9.0,-200.0 -3.7,-197.8 -14.8,-191.3 -23.0,-181.5 -27.4,-169.4 -27.4,-156.6 -23.0,-144.5 -14.8,-134.7 -3.7,-128.2 9.0,-126.0" fill="none" stroke="rgb(48,72,248)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="183.0,-37.0 197.0,-39.5 209.4,-46.6 218.5,-57.5 223.4,-70.9 223.4,-85.1 218.5,-98.5 209.4,-109.4 197.0,-116.5 183.0,-119.0 169.0,-116.5 156.6,-109.4 147.5,-98.5 142.6,-85.1 142.6,-70.9 147.5,-57.5 156.6,-46.6 169.0,-39.5 183.0,-37.0" fill="none" stroke="rgb(100,218,122)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-38.0,-125.0 -25.4,-127.4 -14.4,-134.1 -6.7,-144.4 -3.1,-156.8 -4.3,-169.6 -10.1,-181.1 -19.6,-189.8 -31.6,-194.4 -44.4,-194.4 -56.4,-189.8 -65.9,-181.1 -71.7,-169.6 -72.9,-156.8 -69.3,-144.4 -61.6,-134.1 -50.6,-127.4 -38.0,-125.0" fill="none" stroke="rgb(44,140,179)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-206.0,-11.0 -194.1,-13.2 -183.8,-19.6 -176.5,-29.3 -173.1,-41.0 -174.3,-53.0 -179.7,-63.9 -188.6,-72.1 -199.9,-76.4 -212.1,-76.4 -223.4,-72.1 -232.3,-63.9 -237.7,-53.0 -238.9,-41.0 -235.5,-29.3 -228.2,-19.6 -217.9,-13.2 -206.0,-11.0" fill="none" stroke="rgb(169,28,42)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-61.0,-35.0 -48.4,-37.4 -37.4,-44.1 -29.7,-54.4 -26.1,-66.8 -27.3,-79.6 -33.1,-91.1 -42.6,-99.8 -54.6,-104.4 -67.4,-104.4 -79.4,-99.8 -88.9,-91.1 -94.7,-79.6 -95.9,-66.8 -92.3,-54.4 -84.6,-44.1 -73.6,-37.4 -61.0,-35.0" fill="none" stroke="rgb(187,120,79)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="53.0,-67.0 68.1,-69.4 81.8,-76.4 92.6,-87.2 99.6,-100.9 102.0,-116.0 99.6,-131.1 92.6,-144.8 81.8,-155.6 68.1,-162.6 53.0,-165.0 37.9,-162.6 24.2,-155.6 13.4,-144.8 6.4,-131.1 4.0,-116.0 6.4,-100.9 13.4,-87.2 24.2,-76.4 37.9,-69.4 53.0,-67.0" fill="none" stroke="rgb(100,43,128)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="144.0,88.0 148.6,86.9 152.2,83.7 153.9,79.2 153.4,74.5 150.6,70.5 146.4,68.3 141.6,68.3 137.4,70.5 134.6,74.5 134.1,79.2 135.8,83.7 139.4,86.9 144.0,88.0" fill="none" stroke="rgb(138,219,59)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-74.0,-73.0 -60.4,-75.3 -48.2,-81.9 -38.8,-92.0 -33.3,-104.7 -32.1,-118.5 -35.5,-131.9 -43.1,-143.4 -54.0,-151.9 -67.1,-156.4 -80.9,-156.4 -94.0,-151.9 -104.9,-143.4 -112.5,-131.9 -115.9,-118.5 -114.7,-104.7 -109.2,-92.0 -99.8,-81.9 -87.6,-75.3 -74.0,-73.0" fill="none" stroke="rgb(90,232,168)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="240.0,226.0 254.8,223.7 268.2,216.8 278.8,206.2 285.7,192.8 288.0,178.0 285.7,163.2 278.8,149.8 268.2,139.2 254.8,132.3 240.0,130.0 225.2,132.3 211.8,139.2 201.2,149.8 194.3,163.2 192.0,178.0 194.3,192.8 201.2,206.2 211.8,216.8 225.2,223.7 240.0,226.0" fill="none" stroke="rgb(98,219,243)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="164.0,156.0 177.6,153.7 189.8,147.1 199.2,137.0 204.7,124.3 205.9,110.5 202.5,97.1 194.9,85.6 184.0,77.1 170.9,72.6 157.1,72.6 144.0,77.1 133.1,85.6 125.5,97.1 122.1,110.5 123.3,124.3 128.8,137.0 138.2,147.1 150.4,153.7 164.0,156.0" fill="none" stroke="rgb(132,143,109)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-4.0,7.0 1.6,5.7 6.2,2.1 8.7,-3.1 8.7,-8.9 6.2,-14.1 1.6,-17.7 -4.0,-19.0 -9.6,-17.7 -14.2,-14.1 -16.7,-8.9 -16.7,-3.1 -14.2,2.1 -9.6,5.7 -4.0,7.0" fill="none" stroke="rgb(145,51,129)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="166.0,39.0 180.0,36.5 192.4,29.4 201.5,18.5 206.4,5.1 206.4,-9.1 201.5,-22.5 192.4,-33.4 180.0,-40.5 166.0,-43.0 152.0,-40.5 139.6,-33.4 130.5,-22.5 125.6,-9.1 125.6,5.1 130.5,18.5 139.6,29.4 152.0,36.5 166.0,39.0" fill="none" stroke="rgb(106,0,138)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-81.0,-5.0 -65.9,-7.4 -52.2,-14.4 -41.4,-25.2 -34.4,-38.9 -32.0,-54.0 -34.4,-69.1 -41.4,-82.8 -52.2,-93.6 -65.9,-100.6 -81.0,-103.0 -96.1,-100.6 -109.8,-93.6 -120.6,-82.8 -127.6,-69.1 -130.0,-54.0 -127.6,-38.9 -120.6,-25.2 -109.8,-14.4 -96.1,-7.4 -81.0,-5.0" fill="none" stroke="rgb(153,205,162)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="49.0,133.0 63.6,130.6 76.6,123.5 86.7,112.6 92.6,99.0 93.8,84.3 90.2,69.9 82.1,57.5 70.4,48.4 56.4,43.6 41.6,43.6 27.6,48.4 15.9,57.5 7.8,69.9 4.2,84.3 5.4,99.0 11.3,112.6 21.4,123.5 34.4,130.6 49.0,133.0" fill="none" stroke="rgb(220,204,203)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-234.0,-138.0 -224.1,-140.0 -215.6,-145.6 -210.0,-154.1 -208.0,-164.0 -210.0,-173.9 -215.6,-182.4 -224.1,-188.0 -234.0,-190.0 -243.9,-188.0 -252.4,-182.4 -258.0,-173.9 -260.0,-164.0 -258.0,-154.1 -252.4,-145.6 -243.9,-140.0 -234.0,-138.0" fill="none" stroke="rgb(18,221,116)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-123.0,70.0 -112.7,67.9 -103.9,62.1 -98.1,53.3 -96.0,43.0 -98.1,32.7 -103.9,23.9 -112.7,18.1 -123.0,16.0 -133.3,18.1 -142.1,23.9 -147.9,32.7 -150.0,43.0 -147.9,53.3 -142.1,62.1 -133.3,67.9 -123.0,70.0" fill="none" stroke="rgb(28,159,88)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-165.0,113.0 -158.9,111.6 -154.1,107.7 -151.4,102.1 -151.4,95.9 -154.1,90.3 -158.9,86.4 -165.0,85.0 -171.1,86.4 -175.9,90.3 -178.6,95.9 -178.6,102.1 -175.9,107.7 -171.1,111.6 -165.0,113.0" fill="none" stroke="rgb(65,243,167)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-18.0,-151.0 -7.3,-153.1 1.8,-159.2 7.9,-168.3 10.0,-179.0 7.9,-189.7 1.8,-198.8 -7.3,-204.9 -18.0,-207.0 -28.7,-204.9 -37.8,-198.8 -43.9,-189.7 -46.0,-179.0 -43.9,-168.3 -37.8,-159.2 -28.7,-153.1 -18.0,-151.0" fill="none" stroke="rgb(82,121,6)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-75.0,-1.0 -62.7,-3.3 -52.1,-9.9 -44.6,-19.8 -41.1,-31.9 -42.3,-44.3 -47.9,-55.5 -57.1,-63.9 -68.8,-68.4 -81.2,-68.4 -92.9,-63.9 -102.1,-55.5 -107.7,-44.3 -108.9,-31.9 -105.4,-19.8 -97.9,-9.9 -87.3,-3.3 -75.0,-1.0" fill="none" stroke="rgb(203,66,65)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="250.0,115.0 263.6,112.7 275.8,106.1 285.2,96.0 290.7,83.3 291.9,69.5 288.5,56.1 280.9,44.6 270.0,36.1 256.9,31.6 243.1,31.6 230.0,36.1 219.1,44.6 211.5,56.1 208.1,69.5 209.3,83.3 214.8,96.0 224.2,106.1 236.4,112.7 250.0,115.0" fill="none" stroke="rgb(246,110,249)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-241.0,1.0 -231.8,-0.8 -224.0,-6.0 -218.8,-13.8 -217.0,-23.0 -218.8,-32.2 -224.0,-40.0 -231.8,-45.2 -241.0,-47.0 -250.2,-45.2 -258.0,-40.0 -263.2,-32.2 -265.0,-23.0 -263.2,-13.8 -258.0,-6.0 -250.2,-0.8 -241.0,1.0" fill="none" stroke="rgb(37,183,41)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="97.0,4.0 110.6,1.7 122.8,-4.9 132.2,-15.0 137.7,-27.7 138.9,-41.5 135.5,-54.9 127.9,-66.4 117.0,-74.9 103.9,-79.4 90.1,-79.4 77.0,-74.9 66.1,-66.4 58.5,-54.9 55.1,-41.5 56.3,-27.7 61.8,-15.0 71.2,-4.9 83.4,1.7 97.0,4.0" fill="none" stroke="rgb(139,56,249)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-20.0,109.0 -6.0,106.7 6.4,99.9 16.0,89.5 21.7,76.6 22.9,62.4 19.4,48.7 11.6,36.9 0.5,28.2 -12.9,23.6 -27.1,23.6 -40.5,28.2 -51.6,36.9 -59.4,48.7 -62.9,62.4 -61.7,76.6 -56.0,89.5 -46.4,99.9 -34.0,106.7 -20.0,109.0" fill="none" stroke="rgb(134,8,172)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="87.0,-113.0 97.8,-115.0 107.2,-120.8 113.9,-129.6 116.9,-140.2 115.9,-151.2 110.9,-161.1 102.8,-168.5 92.5,-172.5 81.5,-172.5 71.2,-168.5 63.1,-161.1 58.1,-151.2 57.1,-140.2 60.1,-129.6 66.8,-120.8 76.2,-115.0 87.0,-113.0" fill="none" stroke="rgb(109,188,32)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="198.0,179.0 207.4,177.0 215.1,171.4 219.9,163.1 220.9,153.6 217.9,144.5 211.5,137.4 202.8,133.5 193.2,133.5 184.5,137.4 178.1,144.5 175.1,153.6 176.1,163.1 180.9,171.4 188.6,177.0 198.0,179.0" fill="none" stroke="rgb(78,219,79)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="130.0,128.0 141.1,125.8 150.5,119.5 156.8,110.1 159.0,99.0 156.8,87.9 150.5,78.5 141.1,72.2 130.0,70.0 118.9,72.2 109.5,78.5 103.2,87.9 101.0,99.0 103.2,110.1 109.5,119.5 118.9,125.8 130.0,128.0" fill="none" stroke="rgb(106,64,2)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="52.0,81.0 57.2,79.8 61.4,76.5 63.7,71.7 63.7,66.3 61.4,61.5 57.2,58.2 52.0,57.0 46.8,58.2 42.6,61.5 40.3,66.3 40.3,71.7 42.6,76.5 46.8,79.8 52.0,81.0" fill="none" stroke="rgb(245,145,44)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="10.0,210.0 25.1,207.6 38.8,200.6 49.6,189.8 56.6,176.1 59.0,161.0 56.6,145.9 49.6,132.2 38.8,121.4 25.1,114.4 10.0,112.0 -5.1,114.4 -18.8,121.4 -29.6,132.2 -36.6,145.9 -39.0,161.0 -36.6,176.1 -29.6,189.8 -18.8,200.6 -5.1,207.6 10.0,210.0" fill="none" stroke="rgb(96,88,52)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="52.0,118.0 64.7,115.8 75.8,109.3 84.0,99.5 88.4,87.4 88.4,74.6 84.0,62.5 75.8,52.7 64.7,46.2 52.0,44.0 39.3,46.2 28.2,52.7 20.0,62.5 15.6,74.6 15.6,87.4 20.0,99.5 28.2,109.3 39.3,115.8 52.0,118.0" fill="none" stroke="rgb(126,239,99)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="5.0,214.0 18.6,211.7 30.8,205.1 40.2,195.0 45.7,182.3 46.9,168.5 43.5,155.1 35.9,143.6 25.0,135.1 11.9,130.6 -1.9,130.6 -15.0,135.1 -25.9,143.6 -33.5,155.1 -36.9,168.5 -35.7,182.3 -30.2,195.0 -20.8,205.1 -8.6,211.7 5.0,214.0" fill="none" stroke="rgb(83,222,229)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-170.0,89.0 -164.9,87.7 -160.9,84.2 -159.1,79.3 -159.7,74.1 -162.7,69.8 -167.4,67.3 -172.6,67.3 -177.3,69.8 -180.3,74.1 -180.9,79.3 -179.1,84.2 -175.1,87.7 -170.0,89.0" fill="none" stroke="rgb(219,207,144)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg></div>
+  <p>Rajzolj 40 buborékot (kört) véletlen helyre, véletlen mérettel és teljesen véletlen színnel!</p>
+  <details><summary>Tipp</summary><p>Teljesen véletlen szín: t.pencolor(random.random(), random.random(), random.random()) – a három szám a piros, a zöld és a kék rész. A circle(r) a kör aljáról indul: ha (x, y) a közepe, akkor (x, y − r)-ből indulj.</p></details>
+</article>
+<article class="kartya" id="f10">
+  <div class="fej"><span class="szam">10.</span><h2>Virágmező</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-312.5 -197.0 625.0 429.5" role="img">
+<rect x="-312.5" y="-197.0" width="625.0" height="429.5" fill="lightskyblue"/>
+<polygon points="-300.0,220.0 300.0,220.0 300.0,-60.0 -300.0,-60.0 -300.0,220.0" fill="mediumseagreen"/>
+<polyline points="-300.0,220.0 300.0,220.0 300.0,-60.0 -300.0,-60.0 -300.0,220.0" fill="none" stroke="mediumseagreen" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="220.0" cy="-150.0" r="35.0" fill="gold"/>
+<polyline points="-123.0,5.0 -123.0,32.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-114.0" cy="5.0" r="6.3" fill="white"/>
+<circle cx="-118.5" cy="-2.8" r="6.3" fill="white"/>
+<circle cx="-127.5" cy="-2.8" r="6.3" fill="white"/>
+<circle cx="-132.0" cy="5.0" r="6.3" fill="white"/>
+<circle cx="-127.5" cy="12.8" r="6.3" fill="white"/>
+<circle cx="-118.5" cy="12.8" r="6.3" fill="white"/>
+<circle cx="-123.0" cy="5.0" r="5.4" fill="yellow"/>
+<polyline points="-140.0,24.0 -140.0,69.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-125.0" cy="24.0" r="10.5" fill="orchid"/>
+<circle cx="-132.5" cy="11.0" r="10.5" fill="orchid"/>
+<circle cx="-147.5" cy="11.0" r="10.5" fill="orchid"/>
+<circle cx="-155.0" cy="24.0" r="10.5" fill="orchid"/>
+<circle cx="-147.5" cy="37.0" r="10.5" fill="orchid"/>
+<circle cx="-132.5" cy="37.0" r="10.5" fill="orchid"/>
+<circle cx="-140.0" cy="24.0" r="9.0" fill="yellow"/>
+<polyline points="128.0,97.0 128.0,124.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="137.0" cy="97.0" r="6.3" fill="orchid"/>
+<circle cx="132.5" cy="89.2" r="6.3" fill="orchid"/>
+<circle cx="123.5" cy="89.2" r="6.3" fill="orchid"/>
+<circle cx="119.0" cy="97.0" r="6.3" fill="orchid"/>
+<circle cx="123.5" cy="104.8" r="6.3" fill="orchid"/>
+<circle cx="132.5" cy="104.8" r="6.3" fill="orchid"/>
+<circle cx="128.0" cy="97.0" r="5.4" fill="yellow"/>
+<polyline points="-231.0,51.0 -231.0,93.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-217.0" cy="51.0" r="9.8" fill="orange"/>
+<circle cx="-224.0" cy="38.9" r="9.8" fill="orange"/>
+<circle cx="-238.0" cy="38.9" r="9.8" fill="orange"/>
+<circle cx="-245.0" cy="51.0" r="9.8" fill="orange"/>
+<circle cx="-238.0" cy="63.1" r="9.8" fill="orange"/>
+<circle cx="-224.0" cy="63.1" r="9.8" fill="orange"/>
+<circle cx="-231.0" cy="51.0" r="8.4" fill="yellow"/>
+<polyline points="-258.0,-28.0 -258.0,17.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-243.0" cy="-28.0" r="10.5" fill="white"/>
+<circle cx="-250.5" cy="-41.0" r="10.5" fill="white"/>
+<circle cx="-265.5" cy="-41.0" r="10.5" fill="white"/>
+<circle cx="-273.0" cy="-28.0" r="10.5" fill="white"/>
+<circle cx="-265.5" cy="-15.0" r="10.5" fill="white"/>
+<circle cx="-250.5" cy="-15.0" r="10.5" fill="white"/>
+<circle cx="-258.0" cy="-28.0" r="9.0" fill="yellow"/>
+<polyline points="-26.0,-1.0 -26.0,26.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-17.0" cy="-1.0" r="6.3" fill="white"/>
+<circle cx="-21.5" cy="-8.8" r="6.3" fill="white"/>
+<circle cx="-30.5" cy="-8.8" r="6.3" fill="white"/>
+<circle cx="-35.0" cy="-1.0" r="6.3" fill="white"/>
+<circle cx="-30.5" cy="6.8" r="6.3" fill="white"/>
+<circle cx="-21.5" cy="6.8" r="6.3" fill="white"/>
+<circle cx="-26.0" cy="-1.0" r="5.4" fill="yellow"/>
+<polyline points="-229.0,145.0 -229.0,169.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-221.0" cy="145.0" r="5.6" fill="mediumpurple"/>
+<circle cx="-225.0" cy="138.1" r="5.6" fill="mediumpurple"/>
+<circle cx="-233.0" cy="138.1" r="5.6" fill="mediumpurple"/>
+<circle cx="-237.0" cy="145.0" r="5.6" fill="mediumpurple"/>
+<circle cx="-233.0" cy="151.9" r="5.6" fill="mediumpurple"/>
+<circle cx="-225.0" cy="151.9" r="5.6" fill="mediumpurple"/>
+<circle cx="-229.0" cy="145.0" r="4.8" fill="yellow"/>
+<polyline points="-251.0,53.0 -251.0,107.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-233.0" cy="53.0" r="12.6" fill="deeppink"/>
+<circle cx="-242.0" cy="37.4" r="12.6" fill="deeppink"/>
+<circle cx="-260.0" cy="37.4" r="12.6" fill="deeppink"/>
+<circle cx="-269.0" cy="53.0" r="12.6" fill="deeppink"/>
+<circle cx="-260.0" cy="68.6" r="12.6" fill="deeppink"/>
+<circle cx="-242.0" cy="68.6" r="12.6" fill="deeppink"/>
+<circle cx="-251.0" cy="53.0" r="10.8" fill="yellow"/>
+<polyline points="172.0,143.0 172.0,191.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="188.0" cy="143.0" r="11.2" fill="deeppink"/>
+<circle cx="180.0" cy="129.1" r="11.2" fill="deeppink"/>
+<circle cx="164.0" cy="129.1" r="11.2" fill="deeppink"/>
+<circle cx="156.0" cy="143.0" r="11.2" fill="deeppink"/>
+<circle cx="164.0" cy="156.9" r="11.2" fill="deeppink"/>
+<circle cx="180.0" cy="156.9" r="11.2" fill="deeppink"/>
+<circle cx="172.0" cy="143.0" r="9.6" fill="yellow"/>
+<polyline points="188.0,24.0 188.0,72.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="204.0" cy="24.0" r="11.2" fill="deeppink"/>
+<circle cx="196.0" cy="10.1" r="11.2" fill="deeppink"/>
+<circle cx="180.0" cy="10.1" r="11.2" fill="deeppink"/>
+<circle cx="172.0" cy="24.0" r="11.2" fill="deeppink"/>
+<circle cx="180.0" cy="37.9" r="11.2" fill="deeppink"/>
+<circle cx="196.0" cy="37.9" r="11.2" fill="deeppink"/>
+<circle cx="188.0" cy="24.0" r="9.6" fill="yellow"/>
+<polyline points="93.0,91.0 93.0,145.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="111.0" cy="91.0" r="12.6" fill="deeppink"/>
+<circle cx="102.0" cy="75.4" r="12.6" fill="deeppink"/>
+<circle cx="84.0" cy="75.4" r="12.6" fill="deeppink"/>
+<circle cx="75.0" cy="91.0" r="12.6" fill="deeppink"/>
+<circle cx="84.0" cy="106.6" r="12.6" fill="deeppink"/>
+<circle cx="102.0" cy="106.6" r="12.6" fill="deeppink"/>
+<circle cx="93.0" cy="91.0" r="10.8" fill="yellow"/>
+<polyline points="210.0,76.0 210.0,100.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="218.0" cy="76.0" r="5.6" fill="orchid"/>
+<circle cx="214.0" cy="69.1" r="5.6" fill="orchid"/>
+<circle cx="206.0" cy="69.1" r="5.6" fill="orchid"/>
+<circle cx="202.0" cy="76.0" r="5.6" fill="orchid"/>
+<circle cx="206.0" cy="82.9" r="5.6" fill="orchid"/>
+<circle cx="214.0" cy="82.9" r="5.6" fill="orchid"/>
+<circle cx="210.0" cy="76.0" r="4.8" fill="yellow"/>
+<polyline points="-158.0,103.0 -158.0,157.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-140.0" cy="103.0" r="12.6" fill="mediumpurple"/>
+<circle cx="-149.0" cy="87.4" r="12.6" fill="mediumpurple"/>
+<circle cx="-167.0" cy="87.4" r="12.6" fill="mediumpurple"/>
+<circle cx="-176.0" cy="103.0" r="12.6" fill="mediumpurple"/>
+<circle cx="-167.0" cy="118.6" r="12.6" fill="mediumpurple"/>
+<circle cx="-149.0" cy="118.6" r="12.6" fill="mediumpurple"/>
+<circle cx="-158.0" cy="103.0" r="10.8" fill="yellow"/>
+<polyline points="43.0,120.0 43.0,159.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="56.0" cy="120.0" r="9.1" fill="mediumpurple"/>
+<circle cx="49.5" cy="108.7" r="9.1" fill="mediumpurple"/>
+<circle cx="36.5" cy="108.7" r="9.1" fill="mediumpurple"/>
+<circle cx="30.0" cy="120.0" r="9.1" fill="mediumpurple"/>
+<circle cx="36.5" cy="131.3" r="9.1" fill="mediumpurple"/>
+<circle cx="49.5" cy="131.3" r="9.1" fill="mediumpurple"/>
+<circle cx="43.0" cy="120.0" r="7.8" fill="yellow"/>
+<polyline points="252.0,42.0 252.0,90.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="268.0" cy="42.0" r="11.2" fill="mediumpurple"/>
+<circle cx="260.0" cy="28.1" r="11.2" fill="mediumpurple"/>
+<circle cx="244.0" cy="28.1" r="11.2" fill="mediumpurple"/>
+<circle cx="236.0" cy="42.0" r="11.2" fill="mediumpurple"/>
+<circle cx="244.0" cy="55.9" r="11.2" fill="mediumpurple"/>
+<circle cx="260.0" cy="55.9" r="11.2" fill="mediumpurple"/>
+<circle cx="252.0" cy="42.0" r="9.6" fill="yellow"/>
+<polyline points="-66.0,73.0 -66.0,109.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-54.0" cy="73.0" r="8.4" fill="orange"/>
+<circle cx="-60.0" cy="62.6" r="8.4" fill="orange"/>
+<circle cx="-72.0" cy="62.6" r="8.4" fill="orange"/>
+<circle cx="-78.0" cy="73.0" r="8.4" fill="orange"/>
+<circle cx="-72.0" cy="83.4" r="8.4" fill="orange"/>
+<circle cx="-60.0" cy="83.4" r="8.4" fill="orange"/>
+<circle cx="-66.0" cy="73.0" r="7.2" fill="yellow"/>
+<polyline points="251.0,21.0 251.0,63.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.0" cy="21.0" r="9.8" fill="orange"/>
+<circle cx="258.0" cy="8.9" r="9.8" fill="orange"/>
+<circle cx="244.0" cy="8.9" r="9.8" fill="orange"/>
+<circle cx="237.0" cy="21.0" r="9.8" fill="orange"/>
+<circle cx="244.0" cy="33.1" r="9.8" fill="orange"/>
+<circle cx="258.0" cy="33.1" r="9.8" fill="orange"/>
+<circle cx="251.0" cy="21.0" r="8.4" fill="yellow"/>
+<polyline points="-225.0,28.0 -225.0,61.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-214.0" cy="28.0" r="7.7" fill="mediumpurple"/>
+<circle cx="-219.5" cy="18.5" r="7.7" fill="mediumpurple"/>
+<circle cx="-230.5" cy="18.5" r="7.7" fill="mediumpurple"/>
+<circle cx="-236.0" cy="28.0" r="7.7" fill="mediumpurple"/>
+<circle cx="-230.5" cy="37.5" r="7.7" fill="mediumpurple"/>
+<circle cx="-219.5" cy="37.5" r="7.7" fill="mediumpurple"/>
+<circle cx="-225.0" cy="28.0" r="6.6" fill="yellow"/>
+<polyline points="153.0,44.0 153.0,98.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="171.0" cy="44.0" r="12.6" fill="deeppink"/>
+<circle cx="162.0" cy="28.4" r="12.6" fill="deeppink"/>
+<circle cx="144.0" cy="28.4" r="12.6" fill="deeppink"/>
+<circle cx="135.0" cy="44.0" r="12.6" fill="deeppink"/>
+<circle cx="144.0" cy="59.6" r="12.6" fill="deeppink"/>
+<circle cx="162.0" cy="59.6" r="12.6" fill="deeppink"/>
+<circle cx="153.0" cy="44.0" r="10.8" fill="yellow"/>
+<polyline points="115.0,10.0 115.0,64.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="133.0" cy="10.0" r="12.6" fill="mediumpurple"/>
+<circle cx="124.0" cy="-5.6" r="12.6" fill="mediumpurple"/>
+<circle cx="106.0" cy="-5.6" r="12.6" fill="mediumpurple"/>
+<circle cx="97.0" cy="10.0" r="12.6" fill="mediumpurple"/>
+<circle cx="106.0" cy="25.6" r="12.6" fill="mediumpurple"/>
+<circle cx="124.0" cy="25.6" r="12.6" fill="mediumpurple"/>
+<circle cx="115.0" cy="10.0" r="10.8" fill="yellow"/>
+<polyline points="123.0,128.0 123.0,173.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="138.0" cy="128.0" r="10.5" fill="mediumpurple"/>
+<circle cx="130.5" cy="115.0" r="10.5" fill="mediumpurple"/>
+<circle cx="115.5" cy="115.0" r="10.5" fill="mediumpurple"/>
+<circle cx="108.0" cy="128.0" r="10.5" fill="mediumpurple"/>
+<circle cx="115.5" cy="141.0" r="10.5" fill="mediumpurple"/>
+<circle cx="130.5" cy="141.0" r="10.5" fill="mediumpurple"/>
+<circle cx="123.0" cy="128.0" r="9.0" fill="yellow"/>
+<polyline points="260.0,123.0 260.0,153.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="270.0" cy="123.0" r="7.0" fill="orange"/>
+<circle cx="265.0" cy="114.3" r="7.0" fill="orange"/>
+<circle cx="255.0" cy="114.3" r="7.0" fill="orange"/>
+<circle cx="250.0" cy="123.0" r="7.0" fill="orange"/>
+<circle cx="255.0" cy="131.7" r="7.0" fill="orange"/>
+<circle cx="265.0" cy="131.7" r="7.0" fill="orange"/>
+<circle cx="260.0" cy="123.0" r="6.0" fill="yellow"/>
+<polyline points="142.0,56.0 142.0,101.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="157.0" cy="56.0" r="10.5" fill="mediumpurple"/>
+<circle cx="149.5" cy="43.0" r="10.5" fill="mediumpurple"/>
+<circle cx="134.5" cy="43.0" r="10.5" fill="mediumpurple"/>
+<circle cx="127.0" cy="56.0" r="10.5" fill="mediumpurple"/>
+<circle cx="134.5" cy="69.0" r="10.5" fill="mediumpurple"/>
+<circle cx="149.5" cy="69.0" r="10.5" fill="mediumpurple"/>
+<circle cx="142.0" cy="56.0" r="9.0" fill="yellow"/>
+<polyline points="-230.0,30.0 -230.0,54.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-222.0" cy="30.0" r="5.6" fill="white"/>
+<circle cx="-226.0" cy="23.1" r="5.6" fill="white"/>
+<circle cx="-234.0" cy="23.1" r="5.6" fill="white"/>
+<circle cx="-238.0" cy="30.0" r="5.6" fill="white"/>
+<circle cx="-234.0" cy="36.9" r="5.6" fill="white"/>
+<circle cx="-226.0" cy="36.9" r="5.6" fill="white"/>
+<circle cx="-230.0" cy="30.0" r="4.8" fill="yellow"/>
+<polyline points="143.0,-15.0 143.0,15.0" fill="none" stroke="darkgreen" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="153.0" cy="-15.0" r="7.0" fill="deeppink"/>
+<circle cx="148.0" cy="-23.7" r="7.0" fill="deeppink"/>
+<circle cx="138.0" cy="-23.7" r="7.0" fill="deeppink"/>
+<circle cx="133.0" cy="-15.0" r="7.0" fill="deeppink"/>
+<circle cx="138.0" cy="-6.3" r="7.0" fill="deeppink"/>
+<circle cx="148.0" cy="-6.3" r="7.0" fill="deeppink"/>
+<circle cx="143.0" cy="-15.0" r="6.0" fill="yellow"/>
+</svg></div>
+  <p>Írj <code>virag(x, y, meret, szin)</code> függvényt: szár, 6 szirom körben, sárga közép. Szórj szét 25 virágot a mezőn véletlen helyen, méretben és színben!</p>
+  <details><summary>Tipp</summary><p>Szirmok: for i in range(6): a közepéből setheading(i * 60), forward(meret), és ott egy pötty. A szín: random.choice(szinek). Szorgalmi: a távolabbi (fentebb lévő) virágok legyenek kisebbek!</p></details>
+</article>
+<article class="kartya" id="f11">
+  <div class="fej"><span class="szam">11.</span><h2>Véletlen séta</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-170.0 -122.0 304.0 292.0" role="img">
+<rect x="-170.0" y="-122.0" width="304.0" height="292.0" fill="white"/>
+<polyline points="0.0,-0.0 0.0,-12.0 12.0,-12.0 0.0,-12.0 12.0,-12.0 12.0,-0.0 12.0,12.0 12.0,24.0 12.0,36.0 12.0,24.0 24.0,24.0 24.0,36.0 36.0,36.0 36.0,48.0 36.0,60.0 48.0,60.0 48.0,72.0 36.0,72.0 36.0,60.0 48.0,60.0 36.0,60.0 48.0,60.0 60.0,60.0 72.0,60.0 84.0,60.0 84.0,72.0 84.0,60.0 84.0,72.0 96.0,72.0 96.0,60.0 96.0,72.0 96.0,84.0 96.0,72.0 84.0,72.0 84.0,60.0 84.0,48.0 84.0,60.0 72.0,60.0 84.0,60.0 84.0,72.0 96.0,72.0 96.0,60.0 84.0,60.0 96.0,60.0 84.0,60.0 84.0,72.0 84.0,60.0 72.0,60.0 60.0,60.0 60.0,72.0 60.0,84.0 72.0,84.0 72.0,96.0 72.0,84.0 72.0,96.0 72.0,108.0 72.0,96.0 60.0,96.0 48.0,96.0 60.0,96.0 60.0,108.0 72.0,108.0 72.0,96.0 72.0,108.0 60.0,108.0 60.0,120.0 72.0,120.0 72.0,132.0 84.0,132.0 72.0,132.0 72.0,144.0 72.0,132.0 72.0,120.0 72.0,108.0 84.0,108.0 84.0,96.0 84.0,84.0 84.0,96.0 72.0,96.0 60.0,96.0 60.0,108.0 48.0,108.0 60.0,108.0 60.0,120.0 60.0,108.0 60.0,96.0 60.0,108.0 72.0,108.0 72.0,120.0 60.0,120.0 60.0,108.0 60.0,120.0 60.0,132.0 48.0,132.0 48.0,144.0 36.0,144.0 48.0,144.0 36.0,144.0 36.0,156.0 48.0,156.0 48.0,144.0" fill="none" stroke="crimson" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="48.0,144.0 48.0,132.0 48.0,120.0 60.0,120.0 48.0,120.0 60.0,120.0 72.0,120.0 84.0,120.0 96.0,120.0 96.0,132.0 108.0,132.0 96.0,132.0 96.0,120.0 84.0,120.0 96.0,120.0 96.0,108.0 84.0,108.0 72.0,108.0 84.0,108.0 84.0,96.0 84.0,84.0 72.0,84.0 72.0,72.0 60.0,72.0 48.0,72.0 48.0,84.0 36.0,84.0 36.0,96.0 36.0,108.0 48.0,108.0 60.0,108.0 48.0,108.0 48.0,120.0 36.0,120.0 36.0,132.0 36.0,120.0 24.0,120.0 36.0,120.0 24.0,120.0 24.0,108.0 24.0,120.0 36.0,120.0 36.0,108.0 48.0,108.0 48.0,120.0 48.0,108.0 60.0,108.0 60.0,96.0 60.0,108.0 60.0,120.0 60.0,108.0 60.0,120.0 60.0,108.0 72.0,108.0 72.0,120.0 60.0,120.0 60.0,132.0 72.0,132.0 60.0,132.0 60.0,120.0 60.0,108.0 72.0,108.0 60.0,108.0 72.0,108.0 84.0,108.0 72.0,108.0 60.0,108.0 60.0,96.0 60.0,108.0 48.0,108.0 48.0,96.0 60.0,96.0 72.0,96.0 72.0,84.0 72.0,96.0 72.0,84.0 84.0,84.0 84.0,96.0 84.0,84.0 72.0,84.0 84.0,84.0 84.0,72.0 84.0,84.0 84.0,72.0 84.0,84.0 96.0,84.0 96.0,96.0 84.0,96.0 84.0,108.0 96.0,108.0 84.0,108.0 84.0,120.0 72.0,120.0 84.0,120.0 84.0,108.0 84.0,96.0 72.0,96.0 72.0,84.0 60.0,84.0 60.0,96.0 60.0,84.0" fill="none" stroke="darkorange" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="60.0,84.0 48.0,84.0 60.0,84.0 60.0,96.0 48.0,96.0 48.0,108.0 48.0,96.0 60.0,96.0 72.0,96.0 84.0,96.0 84.0,84.0 84.0,72.0 84.0,60.0 84.0,48.0 72.0,48.0 60.0,48.0 48.0,48.0 36.0,48.0 24.0,48.0 12.0,48.0 24.0,48.0 12.0,48.0 12.0,36.0 12.0,48.0 12.0,36.0 24.0,36.0 12.0,36.0 24.0,36.0 24.0,48.0 36.0,48.0 36.0,60.0 36.0,48.0 36.0,36.0 24.0,36.0 36.0,36.0 36.0,48.0 48.0,48.0 48.0,36.0 60.0,36.0 48.0,36.0 36.0,36.0 24.0,36.0 36.0,36.0 36.0,48.0 24.0,48.0 36.0,48.0 48.0,48.0 36.0,48.0 48.0,48.0 60.0,48.0 72.0,48.0 72.0,60.0 84.0,60.0 96.0,60.0 96.0,48.0 96.0,36.0 96.0,48.0 96.0,36.0 108.0,36.0 108.0,48.0 108.0,36.0 108.0,24.0 108.0,12.0 120.0,12.0 120.0,24.0 120.0,36.0 108.0,36.0 96.0,36.0 96.0,48.0 84.0,48.0 96.0,48.0 96.0,36.0 84.0,36.0 96.0,36.0 108.0,36.0 120.0,36.0 108.0,36.0 96.0,36.0 96.0,48.0 96.0,60.0 84.0,60.0 84.0,72.0 96.0,72.0 108.0,72.0 96.0,72.0 96.0,84.0 108.0,84.0 96.0,84.0 96.0,72.0 96.0,84.0 84.0,84.0 72.0,84.0 72.0,72.0 72.0,60.0 60.0,60.0 60.0,48.0 60.0,36.0 48.0,36.0 60.0,36.0 48.0,36.0 60.0,36.0" fill="none" stroke="gold" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="60.0,36.0 60.0,48.0 72.0,48.0 60.0,48.0 60.0,36.0 60.0,48.0 48.0,48.0 60.0,48.0 48.0,48.0 48.0,36.0 36.0,36.0 24.0,36.0 24.0,24.0 12.0,24.0 24.0,24.0 36.0,24.0 36.0,12.0 36.0,-0.0 48.0,-0.0 48.0,-12.0 48.0,-0.0 60.0,-0.0 48.0,-0.0 60.0,-0.0 72.0,-0.0 84.0,-0.0 96.0,-0.0 84.0,-0.0 72.0,-0.0 72.0,12.0 72.0,24.0 72.0,12.0 84.0,12.0 72.0,12.0 84.0,12.0 84.0,-0.0 84.0,-12.0 84.0,-24.0 84.0,-36.0 72.0,-36.0 60.0,-36.0 72.0,-36.0 60.0,-36.0 60.0,-48.0 60.0,-60.0 60.0,-72.0 72.0,-72.0 60.0,-72.0 60.0,-84.0 60.0,-96.0 48.0,-96.0 48.0,-84.0 48.0,-96.0 60.0,-96.0 60.0,-108.0 48.0,-108.0 60.0,-108.0 60.0,-96.0 60.0,-84.0 48.0,-84.0 48.0,-72.0 48.0,-60.0 60.0,-60.0 60.0,-48.0 48.0,-48.0 48.0,-60.0 36.0,-60.0 36.0,-48.0 48.0,-48.0 48.0,-36.0 60.0,-36.0 72.0,-36.0 60.0,-36.0 60.0,-48.0 60.0,-60.0 60.0,-72.0 48.0,-72.0 36.0,-72.0 36.0,-60.0 36.0,-48.0 36.0,-60.0 48.0,-60.0 48.0,-72.0 48.0,-60.0 60.0,-60.0 60.0,-72.0 48.0,-72.0 48.0,-60.0 48.0,-72.0 48.0,-84.0 36.0,-84.0 36.0,-72.0 36.0,-60.0 36.0,-72.0 36.0,-60.0 24.0,-60.0 12.0,-60.0 12.0,-72.0 24.0,-72.0 36.0,-72.0 24.0,-72.0" fill="none" stroke="seagreen" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="24.0,-72.0 24.0,-84.0 24.0,-96.0 12.0,-96.0 -0.0,-96.0 -12.0,-96.0 -24.0,-96.0 -24.0,-108.0 -24.0,-96.0 -12.0,-96.0 -0.0,-96.0 -0.0,-84.0 -0.0,-96.0 -0.0,-108.0 -12.0,-108.0 -12.0,-96.0 -12.0,-108.0 -0.0,-108.0 -0.0,-96.0 -0.0,-84.0 -12.0,-84.0 -12.0,-72.0 -12.0,-84.0 -0.0,-84.0 12.0,-84.0 -0.0,-84.0 12.0,-84.0 -0.0,-84.0 12.0,-84.0 12.0,-96.0 24.0,-96.0 24.0,-84.0 24.0,-96.0 24.0,-84.0 24.0,-72.0 24.0,-60.0 24.0,-72.0 12.0,-72.0 12.0,-60.0 12.0,-72.0 12.0,-60.0 12.0,-72.0 24.0,-72.0 24.0,-60.0 24.0,-48.0 36.0,-48.0 24.0,-48.0 12.0,-48.0 12.0,-60.0 12.0,-48.0 24.0,-48.0 24.0,-60.0 24.0,-48.0 36.0,-48.0 48.0,-48.0 48.0,-60.0 36.0,-60.0 36.0,-72.0 36.0,-84.0 24.0,-84.0 24.0,-96.0 24.0,-108.0 12.0,-108.0 -0.0,-108.0 -12.0,-108.0 -12.0,-96.0 -12.0,-108.0 -24.0,-108.0 -24.0,-96.0 -24.0,-84.0 -12.0,-84.0 -12.0,-96.0 -12.0,-84.0 -12.0,-96.0 -24.0,-96.0 -12.0,-96.0 -0.0,-96.0 12.0,-96.0 24.0,-96.0 12.0,-96.0 12.0,-108.0 24.0,-108.0 12.0,-108.0 -0.0,-108.0 -0.0,-96.0 -12.0,-96.0 -24.0,-96.0 -12.0,-96.0 -0.0,-96.0 -0.0,-84.0 -0.0,-72.0 -12.0,-72.0 -24.0,-72.0 -24.0,-60.0 -36.0,-60.0 -36.0,-48.0 -24.0,-48.0 -24.0,-36.0 -24.0,-24.0 -24.0,-36.0 -12.0,-36.0" fill="none" stroke="royalblue" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-12.0,-36.0 -24.0,-36.0 -24.0,-48.0 -24.0,-36.0 -24.0,-24.0 -36.0,-24.0 -36.0,-36.0 -36.0,-24.0 -36.0,-36.0 -48.0,-36.0 -36.0,-36.0 -36.0,-24.0 -36.0,-12.0 -36.0,-0.0 -48.0,-0.0 -36.0,-0.0 -36.0,12.0 -36.0,-0.0 -48.0,-0.0 -36.0,-0.0 -36.0,12.0 -36.0,-0.0 -36.0,12.0 -48.0,12.0 -48.0,-0.0 -36.0,-0.0 -24.0,-0.0 -36.0,-0.0 -48.0,-0.0 -48.0,12.0 -60.0,12.0 -60.0,-0.0 -60.0,12.0 -72.0,12.0 -72.0,24.0 -72.0,12.0 -72.0,24.0 -60.0,24.0 -72.0,24.0 -60.0,24.0 -60.0,36.0 -48.0,36.0 -60.0,36.0 -48.0,36.0 -48.0,48.0 -36.0,48.0 -36.0,36.0 -36.0,24.0 -24.0,24.0 -24.0,36.0 -36.0,36.0 -48.0,36.0 -48.0,24.0 -48.0,12.0 -48.0,-0.0 -60.0,-0.0 -72.0,-0.0 -60.0,-0.0 -48.0,-0.0 -60.0,-0.0 -60.0,12.0 -48.0,12.0 -48.0,-0.0 -60.0,-0.0 -72.0,-0.0 -84.0,-0.0 -84.0,-12.0 -84.0,-0.0 -84.0,12.0 -84.0,-0.0 -84.0,12.0 -96.0,12.0 -108.0,12.0 -108.0,-0.0 -120.0,-0.0 -120.0,-12.0 -108.0,-12.0 -108.0,-0.0 -120.0,-0.0 -120.0,12.0 -120.0,-0.0 -132.0,-0.0 -132.0,-12.0 -120.0,-12.0 -120.0,-24.0 -120.0,-12.0 -120.0,-24.0 -132.0,-24.0 -132.0,-12.0 -132.0,-24.0 -132.0,-36.0 -132.0,-48.0 -132.0,-36.0 -144.0,-36.0 -156.0,-36.0 -156.0,-24.0 -156.0,-36.0 -144.0,-36.0 -144.0,-48.0 -156.0,-48.0 -144.0,-48.0" fill="none" stroke="purple" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg></div>
+  <p>A teknős 600-szor lép 12-t, és minden lépés előtt véletlenül választ irányt: jobbra, fel, balra vagy le. 100 lépésenként váltson színt! Ha kiérne a képről, lépjen vissza.</p>
+  <details><summary>Tipp</summary><p>Irány: t.setheading(random.choice([0, 90, 180, 270])). Színváltás: if i % 100 == 0:. Kiért? abs(t.xcor()) &gt; 240 – az abs() elhagyja az előjelet, így a bal és a jobb szélt egyszerre nézi.</p></details>
+</article>
+<article class="kartya" id="f12">
+  <div class="fej"><span class="szam">12.</span><h2>Spirográf</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-106.2 -106.2 212.4 212.4" role="img">
+<rect x="-106.2" y="-106.2" width="212.4" height="212.4" fill="white"/>
+<polyline points="0.0,-0.0 66.0,-0.0 66.0,-66.0 0.0,-66.0 -0.0,-0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,-0.0 65.6,-6.9 58.7,-72.5 -6.9,-65.6 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 64.6,-13.7 50.8,-78.3 -13.7,-64.6 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 62.8,-20.4 42.4,-83.2 -20.4,-62.8 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 60.3,-26.8 33.4,-87.1 -26.8,-60.3 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 57.2,-33.0 24.2,-90.2 -33.0,-57.2 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 53.4,-38.8 14.6,-92.2 -38.8,-53.4 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 49.0,-44.2 4.9,-93.2 -44.2,-49.0 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 44.2,-49.0 -4.9,-93.2 -49.0,-44.2 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 38.8,-53.4 -14.6,-92.2 -53.4,-38.8 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 33.0,-57.2 -24.2,-90.2 -57.2,-33.0 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 26.8,-60.3 -33.4,-87.1 -60.3,-26.8 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 20.4,-62.8 -42.4,-83.2 -62.8,-20.4 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 13.7,-64.6 -50.8,-78.3 -64.6,-13.7 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 6.9,-65.6 -58.7,-72.5 -65.6,-6.9 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -0.0,-66.0 -66.0,-66.0 -66.0,0.0 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -6.9,-65.6 -72.5,-58.7 -65.6,6.9 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -13.7,-64.6 -78.3,-50.8 -64.6,13.7 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -20.4,-62.8 -83.2,-42.4 -62.8,20.4 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -26.8,-60.3 -87.1,-33.4 -60.3,26.8 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -33.0,-57.2 -90.2,-24.2 -57.2,33.0 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -38.8,-53.4 -92.2,-14.6 -53.4,38.8 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -44.2,-49.0 -93.2,-4.9 -49.0,44.2 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -49.0,-44.2 -93.2,4.9 -44.2,49.0 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -53.4,-38.8 -92.2,14.6 -38.8,53.4 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -57.2,-33.0 -90.2,24.2 -33.0,57.2 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -60.3,-26.8 -87.1,33.4 -26.8,60.3 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -62.8,-20.4 -83.2,42.4 -20.4,62.8 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -64.6,-13.7 -78.3,50.8 -13.7,64.6 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -65.6,-6.9 -72.5,58.7 -6.9,65.6 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -66.0,0.0 -66.0,66.0 -0.0,66.0 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -65.6,6.9 -58.7,72.5 6.9,65.6 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -64.6,13.7 -50.8,78.3 13.7,64.6 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -62.8,20.4 -42.4,83.2 20.4,62.8 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -60.3,26.8 -33.4,87.1 26.8,60.3 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -57.2,33.0 -24.2,90.2 33.0,57.2 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -53.4,38.8 -14.6,92.2 38.8,53.4 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -49.0,44.2 -4.9,93.2 44.2,49.0 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -44.2,49.0 4.9,93.2 49.0,44.2 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -38.8,53.4 14.6,92.2 53.4,38.8 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -33.0,57.2 24.2,90.2 57.2,33.0 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -26.8,60.3 33.4,87.1 60.3,26.8 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -20.4,62.8 42.4,83.2 62.8,20.4 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -13.7,64.6 50.8,78.3 64.6,13.7 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -6.9,65.6 58.7,72.5 65.6,6.9 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 -0.0,66.0 66.0,66.0 66.0,0.0 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 6.9,65.6 72.5,58.7 65.6,-6.9 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 13.7,64.6 78.3,50.8 64.6,-13.7 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 20.4,62.8 83.2,42.4 62.8,-20.4 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 26.8,60.3 87.1,33.4 60.3,-26.8 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 33.0,57.2 90.2,24.2 57.2,-33.0 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 38.8,53.4 92.2,14.6 53.4,-38.8 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 44.2,49.0 93.2,4.9 49.0,-44.2 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 49.0,44.2 93.2,-4.9 44.2,-49.0 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 53.4,38.8 92.2,-14.6 38.8,-53.4 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 57.2,33.0 90.2,-24.2 33.0,-57.2 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 60.3,26.8 87.1,-33.4 26.8,-60.3 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 62.8,20.4 83.2,-42.4 20.4,-62.8 -0.0,0.0" fill="none" stroke="red" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 64.6,13.7 78.3,-50.8 13.7,-64.6 -0.0,0.0" fill="none" stroke="orange" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-0.0,0.0 65.6,6.9 72.5,-58.7 6.9,-65.6 -0.0,0.0" fill="none" stroke="gold" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg></div>
+  <p>Egy szabályos sokszög forog körbe-körbe. A szögek száma, a fordulás, az oldalhossz és a színek is véletlenek. Írd ki a számokat, hogy a legszebb mintát újra meg tudd rajzolni!</p>
+  <details><summary>Tipp</summary><p>A fordulás legyen a 360 osztója (pl. random.choice([5, 6, 8, 9, 10, 12, 15, 18, 20])), így pont körbeér: 360 // fordul ismétlés kell. Kiírás: print(&quot;n =&quot;, n). Ugyanaz a kép újra: írd a program elejére: random.seed(42).</p></details>
+</article>
+<article class="kartya" id="f13">
+  <div class="fej"><span class="szam">13.</span><h2>Véletlen labirintus</h2><span class="szint sz2" title="Közepes">★★☆</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-263.5 -188.5 527.0 377.0" role="img">
+<rect x="-263.5" y="-188.5" width="527.0" height="377.0" fill="white"/>
+<polyline points="-250.0,175.0 -225.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-225.0,150.0 -200.0,175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,150.0 -175.0,175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-175.0,175.0 -150.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,175.0 -125.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-125.0,175.0 -100.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,150.0 -75.0,175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-75.0,150.0 -50.0,175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-50.0,175.0 -25.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-25.0,175.0 0.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,150.0 25.0,175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.0,175.0 50.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.0,150.0 75.0,175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,175.0 100.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,175.0 125.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,150.0 150.0,175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150.0,175.0 175.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175.0,150.0 200.0,175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,150.0 225.0,175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225.0,175.0 250.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-250.0,150.0 -225.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-225.0,125.0 -200.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,125.0 -175.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-175.0,150.0 -150.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,150.0 -125.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-125.0,150.0 -100.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,150.0 -75.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-75.0,150.0 -50.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-50.0,150.0 -25.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-25.0,150.0 0.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,150.0 25.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.0,150.0 50.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.0,150.0 75.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,150.0 100.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,150.0 125.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,150.0 150.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150.0,125.0 175.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175.0,125.0 200.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,125.0 225.0,150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225.0,150.0 250.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-250.0,100.0 -225.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-225.0,100.0 -200.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,125.0 -175.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-175.0,125.0 -150.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,100.0 -125.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-125.0,100.0 -100.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,100.0 -75.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-75.0,125.0 -50.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-50.0,100.0 -25.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-25.0,100.0 0.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,125.0 25.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.0,100.0 50.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.0,100.0 75.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,100.0 100.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,100.0 125.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,100.0 150.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150.0,125.0 175.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175.0,125.0 200.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,100.0 225.0,125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225.0,125.0 250.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-250.0,100.0 -225.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-225.0,75.0 -200.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,75.0 -175.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-175.0,75.0 -150.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,100.0 -125.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-125.0,100.0 -100.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,75.0 -75.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-75.0,75.0 -50.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-50.0,75.0 -25.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-25.0,100.0 0.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,100.0 25.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.0,100.0 50.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.0,100.0 75.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,75.0 100.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,75.0 125.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,75.0 150.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150.0,100.0 175.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175.0,100.0 200.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,75.0 225.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225.0,75.0 250.0,100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-250.0,50.0 -225.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-225.0,50.0 -200.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,50.0 -175.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-175.0,75.0 -150.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,50.0 -125.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-125.0,50.0 -100.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,50.0 -75.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-75.0,75.0 -50.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-50.0,75.0 -25.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-25.0,50.0 0.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,50.0 25.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.0,75.0 50.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.0,50.0 75.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,50.0 100.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,50.0 125.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,50.0 150.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150.0,50.0 175.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175.0,50.0 200.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,50.0 225.0,75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225.0,75.0 250.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-250.0,50.0 -225.0,25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-225.0,25.0 -200.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,25.0 -175.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-175.0,50.0 -150.0,25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,25.0 -125.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-125.0,50.0 -100.0,25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,50.0 -75.0,25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-75.0,50.0 -50.0,25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-50.0,25.0 -25.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-25.0,25.0 0.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,25.0 25.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.0,50.0 50.0,25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.0,50.0 75.0,25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,50.0 100.0,25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,50.0 125.0,25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,25.0 150.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150.0,25.0 175.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175.0,25.0 200.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,25.0 225.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225.0,25.0 250.0,50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-250.0,25.0 -225.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-225.0,-0.0 -200.0,25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,-0.0 -175.0,25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-175.0,25.0 -150.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,25.0 -125.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-125.0,25.0 -100.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,-0.0 -75.0,25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-75.0,25.0 -50.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-50.0,25.0 -25.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-25.0,-0.0 0.0,25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,25.0 25.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.0,25.0 50.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.0,25.0 75.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,-0.0 100.0,25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,25.0 125.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,25.0 150.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150.0,-0.0 175.0,25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175.0,25.0 200.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,25.0 225.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225.0,25.0 250.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-250.0,-0.0 -225.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-225.0,-0.0 -200.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,-0.0 -175.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-175.0,-0.0 -150.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,-0.0 -125.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-125.0,-25.0 -100.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,-25.0 -75.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-75.0,-0.0 -50.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-50.0,-25.0 -25.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-25.0,-25.0 0.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,-0.0 25.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.0,-0.0 50.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.0,-0.0 75.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,-25.0 100.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,-0.0 125.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,-25.0 150.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150.0,-25.0 175.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175.0,-25.0 200.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,-0.0 225.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225.0,-25.0 250.0,-0.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-250.0,-50.0 -225.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-225.0,-50.0 -200.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,-25.0 -175.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-175.0,-50.0 -150.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,-25.0 -125.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-125.0,-50.0 -100.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,-25.0 -75.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-75.0,-50.0 -50.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-50.0,-25.0 -25.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-25.0,-25.0 0.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,-50.0 25.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.0,-50.0 50.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.0,-25.0 75.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,-50.0 100.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,-25.0 125.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,-50.0 150.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150.0,-50.0 175.0,-25.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175.0,-25.0 200.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,-25.0 225.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225.0,-25.0 250.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-250.0,-75.0 -225.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-225.0,-50.0 -200.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,-75.0 -175.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-175.0,-75.0 -150.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,-75.0 -125.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-125.0,-50.0 -100.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,-75.0 -75.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-75.0,-75.0 -50.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-50.0,-75.0 -25.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-25.0,-75.0 0.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,-50.0 25.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.0,-50.0 50.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.0,-50.0 75.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,-75.0 100.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,-50.0 125.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,-50.0 150.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150.0,-50.0 175.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175.0,-75.0 200.0,-50.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,-50.0 225.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225.0,-50.0 250.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-250.0,-75.0 -225.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-225.0,-100.0 -200.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,-100.0 -175.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-175.0,-75.0 -150.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,-75.0 -125.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-125.0,-75.0 -100.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,-100.0 -75.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-75.0,-100.0 -50.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-50.0,-75.0 -25.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-25.0,-75.0 0.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,-100.0 25.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.0,-100.0 50.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.0,-100.0 75.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,-75.0 100.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,-100.0 125.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,-100.0 150.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150.0,-75.0 175.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175.0,-100.0 200.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,-75.0 225.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225.0,-100.0 250.0,-75.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-250.0,-100.0 -225.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-225.0,-100.0 -200.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,-125.0 -175.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-175.0,-100.0 -150.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,-125.0 -125.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-125.0,-125.0 -100.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,-125.0 -75.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-75.0,-100.0 -50.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-50.0,-100.0 -25.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-25.0,-100.0 0.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,-125.0 25.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.0,-125.0 50.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.0,-125.0 75.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,-125.0 100.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,-100.0 125.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,-125.0 150.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150.0,-100.0 175.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175.0,-100.0 200.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,-100.0 225.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225.0,-125.0 250.0,-100.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-250.0,-150.0 -225.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-225.0,-150.0 -200.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,-125.0 -175.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-175.0,-150.0 -150.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,-150.0 -125.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-125.0,-125.0 -100.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,-150.0 -75.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-75.0,-125.0 -50.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-50.0,-125.0 -25.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-25.0,-125.0 0.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,-150.0 25.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.0,-150.0 50.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.0,-150.0 75.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,-125.0 100.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,-125.0 125.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,-150.0 150.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150.0,-150.0 175.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175.0,-125.0 200.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,-150.0 225.0,-125.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225.0,-125.0 250.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-250.0,-150.0 -225.0,-175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-225.0,-175.0 -200.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-200.0,-150.0 -175.0,-175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-175.0,-150.0 -150.0,-175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-150.0,-175.0 -125.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-125.0,-150.0 -100.0,-175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-100.0,-150.0 -75.0,-175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-75.0,-150.0 -50.0,-175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-50.0,-150.0 -25.0,-175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="-25.0,-175.0 0.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="0.0,-150.0 25.0,-175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.0,-175.0 50.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.0,-150.0 75.0,-175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,-175.0 100.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,-175.0 125.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,-150.0 150.0,-175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150.0,-150.0 175.0,-175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="175.0,-150.0 200.0,-175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,-150.0 225.0,-175.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225.0,-175.0 250.0,-150.0" fill="none" stroke="navy" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg></div>
+  <p>Oszd fel a képet 20 × 14 kis négyzetre! Mindegyikbe húzz egy átlót: fej vagy írás alapján vagy így: /, vagy így: \. Meglepő, de labirintus lesz belőle!</p>
+  <details><summary>Tipp</summary><p>Két egymásba ágyazott ciklus: sor és oszlop. Fej vagy írás: if random.random() &lt; 0.5:. Az egyik átló a bal alsó sarokból a jobb felsőbe megy, a másik a bal felsőből a jobb alsóba. Szorgalmi: átló helyett negyedkörívek!</p></details>
+</article>
+<article class="kartya" id="f14">
+  <div class="fej"><span class="szam">14.</span><h2>Saját mű a kiállításra</h2><span class="szint sz3" title="Nehéz">★★★</span></div>
+  <div class="vaszon"><svg class="kep" xmlns="http://www.w3.org/2000/svg" viewBox="-312.5 -157.5 625.0 370.0" role="img">
+<rect x="-312.5" y="-157.5" width="625.0" height="370.0" fill="lightsalmon"/>
+<circle cx="-132.0" cy="-60.0" r="55.0" fill="gold"/>
+<polygon points="-300.0,-0.0 -300.0,-145.0 -250.0,-16.0 -200.0,-65.0 -150.0,-30.0 -100.0,-126.0 -50.0,-115.0 0.0,-120.0 50.0,-97.0 100.0,-53.0 150.0,-24.0 200.0,-124.0 250.0,-7.0 300.0,-99.0 300.0,200.0 -300.0,200.0" fill="rosybrown"/>
+<polyline points="-300.0,-0.0 -300.0,-145.0 -250.0,-16.0 -200.0,-65.0 -150.0,-30.0 -100.0,-126.0 -50.0,-115.0 0.0,-120.0 50.0,-97.0 100.0,-53.0 150.0,-24.0 200.0,-124.0 250.0,-7.0 300.0,-99.0 300.0,200.0 -300.0,200.0" fill="none" stroke="rosybrown" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-300.0,60.0 -300.0,5.0 -250.0,-17.0 -200.0,-37.0 -150.0,-38.0 -100.0,60.0 -50.0,-29.0 0.0,3.0 50.0,26.0 100.0,-32.0 150.0,31.0 200.0,-15.0 250.0,47.0 300.0,20.0 300.0,200.0 -300.0,200.0" fill="sienna"/>
+<polyline points="-300.0,60.0 -300.0,5.0 -250.0,-17.0 -200.0,-37.0 -150.0,-38.0 -100.0,60.0 -50.0,-29.0 0.0,3.0 50.0,26.0 100.0,-32.0 150.0,31.0 200.0,-15.0 250.0,47.0 300.0,20.0 300.0,200.0 -300.0,200.0" fill="none" stroke="sienna" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-300.0,130.0 -300.0,129.0 -250.0,129.0 -200.0,129.0 -150.0,96.0 -100.0,130.0 -50.0,106.0 0.0,117.0 50.0,103.0 100.0,129.0 150.0,97.0 200.0,116.0 250.0,102.0 300.0,99.0 300.0,200.0 -300.0,200.0" fill="darkolivegreen"/>
+<polyline points="-300.0,130.0 -300.0,129.0 -250.0,129.0 -200.0,129.0 -150.0,96.0 -100.0,130.0 -50.0,106.0 0.0,117.0 50.0,103.0 100.0,129.0 150.0,97.0 200.0,116.0 250.0,102.0 300.0,99.0 300.0,200.0 -300.0,200.0" fill="none" stroke="darkolivegreen" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-55.5,168.0 -28.5,168.0 -42.0,124.8 -55.5,168.0" fill="darkgreen"/>
+<polyline points="-55.5,168.0 -28.5,168.0 -42.0,124.8 -55.5,168.0" fill="none" stroke="darkgreen" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-73.0,142.0 -39.0,142.0 -56.0,87.6 -73.0,142.0" fill="darkgreen"/>
+<polyline points="-73.0,142.0 -39.0,142.0 -56.0,87.6 -73.0,142.0" fill="none" stroke="darkgreen" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-0.5,189.0 32.5,189.0 16.0,136.2 -0.5,189.0" fill="darkgreen"/>
+<polyline points="-0.5,189.0 32.5,189.0 16.0,136.2 -0.5,189.0" fill="none" stroke="darkgreen" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-198.0,179.0 -158.0,179.0 -178.0,115.0 -198.0,179.0" fill="darkgreen"/>
+<polyline points="-198.0,179.0 -158.0,179.0 -178.0,115.0 -198.0,179.0" fill="none" stroke="darkgreen" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="8.0,183.0 38.0,183.0 23.0,135.0 8.0,183.0" fill="darkgreen"/>
+<polyline points="8.0,183.0 38.0,183.0 23.0,135.0 8.0,183.0" fill="none" stroke="darkgreen" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="214.0,163.0 250.0,163.0 232.0,105.4 214.0,163.0" fill="darkgreen"/>
+<polyline points="214.0,163.0 250.0,163.0 232.0,105.4 214.0,163.0" fill="none" stroke="darkgreen" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-100.5,171.0 -71.5,171.0 -86.0,124.6 -100.5,171.0" fill="darkgreen"/>
+<polyline points="-100.5,171.0 -71.5,171.0 -86.0,124.6 -100.5,171.0" fill="none" stroke="darkgreen" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="215.0,158.0 247.0,158.0 231.0,106.8 215.0,158.0" fill="darkgreen"/>
+<polyline points="215.0,158.0 247.0,158.0 231.0,106.8 215.0,158.0" fill="none" stroke="darkgreen" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-258.5,160.0 -231.5,160.0 -245.0,116.8 -258.5,160.0" fill="darkgreen"/>
+<polyline points="-258.5,160.0 -231.5,160.0 -245.0,116.8 -258.5,160.0" fill="none" stroke="darkgreen" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="120.5,164.0 145.5,164.0 133.0,124.0 120.5,164.0" fill="darkgreen"/>
+<polyline points="120.5,164.0 145.5,164.0 133.0,124.0 120.5,164.0" fill="none" stroke="darkgreen" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="79.5,155.0 110.5,155.0 95.0,105.4 79.5,155.0" fill="darkgreen"/>
+<polyline points="79.5,155.0 110.5,155.0 95.0,105.4 79.5,155.0" fill="none" stroke="darkgreen" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-210.0,162.0 -174.0,162.0 -192.0,104.4 -210.0,162.0" fill="darkgreen"/>
+<polyline points="-210.0,162.0 -174.0,162.0 -192.0,104.4 -210.0,162.0" fill="none" stroke="darkgreen" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="290.0" y="191.5" font-family="Arial, sans-serif" font-size="16.0" text-anchor="end" fill="white">Naplemente – Teknős Teri</text>
+</svg></div>
+  <p>Készíts saját képet a véletlen segítségével! Ez a példa egy naplemente: véletlen hegyek, véletlen fenyők, véletlen helyen a nap. Lehet tenger, város, űr, akármi. Adj neki címet, és írd alá a neveddel, mint egy igazi festményt!</p>
+  <details><summary>Tipp</summary><p>Hegyvonulat: 50 lépésenként egy goto(x, alap + random.randint(0, legmagasabb)), aztán le a kép aljára, és kitöltés. Hátulról előre rajzolj: ami közelebb van, az később kerül rá. Aláírás: t.write(..., align=&quot;right&quot;).</p></details>
+</article>
+</div>
+<footer>Ha tetszik egy kép, futtasd újra: mindig más lesz! Ha pont ugyanazt szeretnéd újra, írd a program elejére: <code>random.seed(42)</code>.</footer>
+</div>
+</body>
+</html>
